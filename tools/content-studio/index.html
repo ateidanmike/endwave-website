@@ -222,6 +222,44 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 #post .k-rate tr.act small{font-size:.85em}
 #post.dark .k-rate th,#post.dark .k-rate tr.act td{color:#a9b5d0}
 #post.dark .k-rate td{border-color:rgba(255,255,255,.09)}
+/* pricing table flyer (own layout) */
+#post.own{background:#f4f5f8}
+#post.own .paper-grid,#post.own .glow,#post.own .rim,#post.own .hdr,#post.own .waves,#post.own .blogo,#post.own .hz,#post.own .footer{display:none!important}
+#post.own::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(125deg,rgba(255,255,255,.95) 0 18%,transparent 18% 100%),
+  repeating-linear-gradient(135deg,rgba(19,34,63,.035) 0 2px,transparent 2px 46px),
+  radial-gradient(ellipse 70% 50% at 85% 10%,rgba(19,34,63,.06),transparent 70%),
+  radial-gradient(ellipse 60% 45% at 10% 90%,rgba(19,34,63,.05),transparent 70%),#f6f7fa}
+#post .pf{--pn:#13223f;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:.42em;color:var(--pn);font-family:var(--font)}
+#post .pf-logos{display:flex;align-items:center;justify-content:center;gap:.9em;margin-bottom:.15em}
+#post .pf-logos img{height:calc(5.4em*var(--ls));max-width:calc(13em*var(--ls));object-fit:contain}
+#post .pf-logos i{width:.12em;align-self:stretch;background:var(--pn);margin:.3em 0;border-radius:.1em}
+#post .pf-title{background:var(--pn);color:#fff;text-align:center;font-weight:800;text-transform:uppercase;font-size:1.32em;letter-spacing:-.01em;padding:.42em .5em;white-space:nowrap}
+#post .pf-table{display:grid;grid-template-columns:1fr 1fr;gap:.32em .32em}
+#post .pf-h{background:var(--pn);color:#fff;text-align:center;font-weight:800;font-size:.95em;padding:.5em .4em;white-space:nowrap}
+#post .pf-l{background:var(--pn);color:#fff;padding:.42em .85em;display:flex;flex-direction:column;justify-content:center}
+#post .pf-l b{font-size:1.12em;font-weight:800;line-height:1.12}
+#post .pf-l span{font-size:.8em;font-weight:500;opacity:.95}
+#post .pf-r{border:.12em solid var(--pn);background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6em;font-weight:800;color:var(--pn);letter-spacing:-.01em}
+#post .pf-hl{margin-top:.2em;padding:0 .3em}
+#post .pf-hl h3{margin:0 0 .2em;display:flex;align-items:center;gap:.6em;font-size:1.15em;font-weight:800;text-transform:uppercase;color:var(--pn)}
+#post .pf-hl h3 i{flex:1;height:.09em;background:var(--pn)}
+#post .pf-hl h3 span{flex:none}
+#post .pf-hl ul{margin:0;padding:0;list-style:none;font-size:.74em;line-height:1.42;font-weight:500}
+#post .pf-hl li::before{content:"–";margin-right:.25em}
+#post .pf-bar{background:var(--pn);color:#fff;text-align:center;font-weight:800;font-size:.98em;padding:.55em .5em;margin-top:.2em;white-space:nowrap}
+/* accent style */
+#post .pf-red .pf-h{background:var(--pa)}
+#post .pf-red .pf-r{border-color:var(--pa);color:var(--pa)}
+#post .pf-red .pf-hl h3{justify-content:center;color:var(--pa)}
+#post .pf-red .pf-hl h3 i{display:none}
+#post .pf-red .pf-hl ul{text-align:left;padding-left:1.1em}
+#post .pf-red .pf-bar{border-bottom:.38em solid var(--pa)}
+#post.f-story .pf{gap:.55em}
+#post.f-story .pf-l{padding:.62em .85em}
+#post.f-story .pf-hl{margin:.4em 0}
+#post.f-story .pf-logos{margin-bottom:.5em}
+#seg-format button:disabled{opacity:.35;cursor:not-allowed}
 /* dark theme */
 #post.dark{background:var(--navy-950)}
 #post.dark .glow{display:block}
@@ -541,6 +579,54 @@ T.pricing = {name:"Capacity pricing (rate card)", wide:true, group:"Every week",
         (d.countries === "both" && d.tzOn ? "\n\n🇹🇿 Tanzania pricing coming soon." : "") + "\n\n" + d.note + "\n\n👉 " + d.cta}; }
 };
 
+/* ---------- 1c. PRICING TABLE FLYER (own layout, after the VituIT flyers) ---------- */
+var PF_PRESETS = {
+  endwave_ke:{n:"Endwave rates (Kenya)", col2:"Price (KES per Mbps)", acc:"#ff6a00",
+    tiers:[["Starter","50 – 199 Mbps","190"],["Growth","200 – 500 Mbps","180"],["Pro","501 – 999 Mbps","170"],["Carrier","1 Gbps +","160"]],
+    hl:"Volume-based pricing: the more you buy, the less you pay.\nMulti-carrier upstream with BGP failover on AS329846.\nReliable bandwidth with 99.9% uptime.\nOne-time port activation charge of KES 10,000.",
+    bar:"For enquiries, Call/WhatsApp: " + WA},
+  endwave_ug:{n:"Endwave rates (Uganda)", col2:"Price (UGX per Mbps)", acc:"#ff6a00",
+    tiers:[["Starter","50 – 199 Mbps","12,600"],["Growth","200 – 500 Mbps","11,500"],["Pro","501 – 999 Mbps","11,500"],["Carrier","1 Gbps +","9,600"]],
+    hl:"Volume-based pricing: the more you buy, the less you pay.\nMulti-carrier upstream with BGP failover on AS329846.\nReliable bandwidth with 99.9% uptime.\nOne-time port activation charge of UGX 450,000.",
+    bar:"For enquiries, Call/WhatsApp: " + WA},
+  vituit:{n:"VituIT (from your flyer)", col2:"Price (KES per Mbps)", acc:"#ee1c2e",
+    tiers:[["Starter ISP","50 – 149 Mbps","200"],["Growth Plan","150 – 299 Mbps","185"],["Pro ISP","300 – 599 Mbps","175"],["Premium","600 – 999 Mbps","170"],["Enterprise","1 Gbps +","160"]],
+    hl:"Volume-based pricing – the more you buy, the less you pay.\nReliable bandwidth with 99.9% uptime.\nOn any ATC tower countrywide.\nOne-time port activation charge of Ksh. 10,000/-",
+    bar:"For Enquiries, Call/WhatsApp: 0714 45 45 45"}
+};
+function pfApply(d, k){ var p = PF_PRESETS[k]; if (!p) return; d.col2 = p.col2; d.acc = p.acc; d.hl = p.hl; d.bar = p.bar;
+  d.tiers = p.tiers.map(function(t){ return {n:t[0], r:t[1], p:t[2]}; }); }
+T.pricetable = {name:"Pricing table flyer", group:"Every week", own:true, nameKey:"title", formats:["portrait","square","story"],
+  defaults:function(){ var d = {preset:"endwave_ke", style:"red", logo1:"", logo2:"", logoSize:100, title:"Wholesale Internet Pricing", col1:"Package", col2:"",
+    hlTitle:"Highlights", hl:"", bar:"", acc:"#ff6a00", tags:"#Endwave #WholesaleInternet #InternetCapacity #ISP #Kenya"}; pfApply(d, "endwave_ke"); return d; },
+  fields:[{sec:"Preset"}, {k:"preset", type:"select", label:"Start from", opts:Object.keys(PF_PRESETS).map(function(k){ return [k, PF_PRESETS[k].n]; }),
+      hint:"Fills in the tiers, highlights and enquiry line. Logos stay as they are.", on:function(d){ pfApply(d, d.preset); }},
+    {sec:"Style"}, {k:"style", type:"select", label:"Style", half:1, opts:[["red","Navy & accent (red header, coloured prices)"],["navy","All navy"]]},
+    {k:"acc", type:"color", label:"Accent colour", half:1},
+    {sec:"Logos"}, {k:"logo1", type:"image", label:"Main logo (empty = Endwave)"}, {k:"logo2", type:"image", label:"Second logo (co-brand, optional)"},
+    {k:"logoSize", type:"range", label:"Logo size", min:60, max:140},
+    {sec:"Table"}, {k:"title", label:"Title bar"}, {k:"col1", label:"Left column heading", half:1}, {k:"col2", label:"Right column heading", half:1},
+    {k:"tiers", type:"tiers"},
+    {sec:"Highlights & enquiries"}, {k:"hlTitle", label:"Highlights heading"}, {k:"hl", type:"textarea", label:"Highlights (one per line)"}, {k:"bar", label:"Enquiry bar"}],
+  header:function(){ return {eb:null, t1:"", t2:""}; },
+  body:function(d){
+    var l1 = d.logo1 || IMG.logoStack, ls = (+d.logoSize || 100) / 100;
+    var logos = '<div class="pf-logos" style="--ls:' + ls + '"><img src="' + l1 + '" alt="">' + (d.logo2 ? '<i></i><img src="' + d.logo2 + '" alt="">' : "") + '</div>';
+    var rows = (d.tiers || []).map(function(t){ return '<div class="pf-l"><b>' + esc(t.n) + '</b><span>' + esc(t.r) + '</span></div><div class="pf-r">' + esc(t.p) + '</div>'; }).join("");
+    var hl = lines(d.hl);
+    return '<div class="pf pf-' + esc(d.style) + '" style="--pa:' + esc(d.acc || "#ee1c2e") + '">' + logos +
+      '<div class="pf-title">' + esc(d.title) + '</div>' +
+      '<div class="pf-table"><div class="pf-h">' + esc(d.col1) + '</div><div class="pf-h">' + esc(d.col2) + '</div>' + rows + '</div>' +
+      (hl.length ? '<div class="pf-hl"><h3><i></i><span>' + esc(d.hlTitle) + '</span><i></i></h3><ul>' + hl.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' : "") +
+      (d.bar ? '<div class="pf-bar">' + esc(d.bar) + '</div>' : "") + '</div>'; },
+  caption:function(d){
+    var tiers = (d.tiers || []).map(function(t){ return "• " + t.n + " (" + t.r + "): " + t.p; }).join("\n");
+    var low = (d.tiers || []).length ? d.tiers[d.tiers.length - 1] : null;
+    return {x:"📶 " + d.title + (low ? ": from " + low.p + " per Mbps (" + low.r + ")" : "") + ". " + d.bar,
+      long:"📶 " + d.title + "\n\n" + d.col2 + ":\n" + tiers + (lines(d.hl).length ? "\n\n" + lines(d.hl).map(function(x){ return "✅ " + x; }).join("\n") : "") + "\n\n📞 " + d.bar}; },
+  noContact:true
+};
+
 /* ---------- 2. PROMO / OFFER ---------- */
 T.promo = {name:"Promo / offer", wide:true, group:"Every week", nameKey:"offer",
   defaults:function(){ return {t1:"Limited", t2:"Time Offer", ebOn:true, eb1:"PROMO", eb2:"Wholesale capacity",
@@ -815,7 +901,7 @@ T.quote = {name:"Capacity quote (A4)", group:"Beyond social posts", kind:"quote"
     {k:"by", label:"Prepared by", half:1}, {k:"byRole", label:"Role", half:1}]
 };
 
-var ORDER = ["spotlight","pricing","promo","carousel","golive","notice","event","coverage","testimonial","milestone","hiring","holiday","signature","quote"];
+var ORDER = ["spotlight","pricing","pricetable","promo","carousel","golive","notice","event","coverage","testimonial","milestone","hiring","holiday","signature","quote"];
 
 /* ---------------- text helpers for rich <em> fields ---------------- */
 function richEm(s){ return esc(s).replace(/&lt;em&gt;/g, "<em>").replace(/&lt;\/em&gt;/g, "</em>"); }
@@ -858,7 +944,7 @@ function buildForm(){
   if (sec && sec.children.length === 0) sec.remove();
   // visibility of shared sections
   var isPost = !t.kind;
-  $("sec-look").hidden = $("sec-footer").hidden = !isPost;
+  $("sec-look").hidden = $("sec-footer").hidden = !isPost || !!t.own;
   $("draft-name").value = "";
   listDrafts(); refreshVisibility();
 }
@@ -894,13 +980,16 @@ function fieldEl(f, d){
   if (type === "image") return imageField(f, d);
   if (type === "slides") return slidesField(f, d);
   if (type === "items") return itemsField(f, d);
+  if (type === "tiers") return tiersField(f, d);
+  if (type === "range") { wrap = document.createElement("label"); wrap.className = "f"; wrap.appendChild(document.createTextNode(f.label));
+    var rg = document.createElement("input"); rg.type = "range"; rg.min = f.min; rg.max = f.max; rg.value = d[f.k]; rg.oninput = function(){ D()[f.k] = +rg.value; update(); }; wrap.appendChild(rg); return wrap; }
   if (type === "capline") return caplineField(f, d);
   wrap = document.createElement("label"); wrap.className = "f";
   wrap.appendChild(document.createTextNode(f.label));
   var inp;
   if (type === "select") { inp = document.createElement("select"); f.opts.forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; inp.appendChild(op); }); }
   else if (type === "textarea") inp = document.createElement("textarea");
-  else { inp = document.createElement("input"); inp.type = type; }
+  else { inp = document.createElement("input"); inp.type = type; if (type === "color") inp.style.cssText = "height:40px;padding:3px 5px"; }
   if (f.ph) inp.placeholder = f.ph;
   inp.value = d[f.k] == null ? "" : d[f.k];
   inp.addEventListener(type === "select" ? "change" : "input", function(){ set(f, type === "number" ? (inp.value === "" ? "" : +inp.value) : inp.value); });
@@ -982,6 +1071,16 @@ function itemsField(){
     }
   }, function(){ D().items.push({d:"", q:1, u:"", p:0, t:"m"}); }, "+ Add line");
 }
+function tiersField(){
+  return listEditor(function(){ return D().tiers; }, {
+    title:function(i){ return "Tier " + (i+1); },
+    body:function(box, it){ var r = document.createElement("div"); r.className = "row3"; r.style.gridTemplateColumns = "1.2fr 1.3fr .8fr";
+      r.appendChild(inp("text", it.n, "Package", function(v){ it.n = v; update(); }));
+      r.appendChild(inp("text", it.r, "Range", function(v){ it.r = v; update(); }));
+      r.appendChild(inp("text", it.p, "Price", function(v){ it.p = v; update(); }));
+      box.appendChild(r); }
+  }, function(){ if (D().tiers.length >= 8) { toast("Up to 8 tiers"); return; } D().tiers.push({n:"New tier", r:"", p:""}); }, "+ Add tier");
+}
 function caplineField(){
   var w = document.createElement("div"); w.className = "item";
   w.innerHTML = '<div class="ih"><span>Add a capacity line from the website rates</span></div><div class="row2"><input type="number" min="50" step="10" aria-label="Mbps"><button class="btn sm" type="button">Add capacity + activation</button></div><p class="hint"></p>';
@@ -1023,9 +1122,10 @@ function geometry(f){
 function renderPost(){
   var t = T[G.tpl], d = D(), f = FMT[G.format], post = $("post");
   var n = t.pages ? t.pages(d) : 1; if (page >= n) page = n - 1; if (page < 0) page = 0;
-  post.className = "f-" + G.format + (G.theme === "dark" ? " dark" : "") + " t-" + G.tpl + (t.wide ? " wide" : "");
+  post.className = "f-" + G.format + (G.theme === "dark" && !t.own ? " dark" : "") + " t-" + G.tpl + (t.wide ? " wide" : "") + (t.own ? " own" : "");
   post.style.width = f.W + "px"; post.style.height = f.H + "px";
   geometry(f);
+  if (t.own) { var cz = $("p-cz").style, op = Math.round(f.W * .045); cz.top = Math.round(f.H * .025) + "px"; cz.bottom = Math.round(f.H * .025) + "px"; cz.left = cz.right = op + "px"; }
   $("p-blogo").hidden = !G.blogo;
   var h = t.header(d, page);
   post.style.setProperty("--acc", h.acc || "#ff6a00"); post.style.setProperty("--acc2", h.acc2 || "#ff9a3c");
@@ -1043,9 +1143,20 @@ function fitPost(f){
   hz.style.setProperty("--hk", 1);
   while ((hz.scrollHeight > hz.clientHeight + 1 || h1.scrollWidth > hz.clientWidth + 1) && k > .35) { k -= .025; hz.style.setProperty("--hk", k); }
   // content: shrink the em base until the body fits its zone
-  var cz = $("p-cz"), ci = $("p-ci"), s = f.base;
+  var cz = $("p-cz"), ci = $("p-ci"), s = T[G.tpl].own ? f.base * 1.4 : f.base;
   ci.style.fontSize = s + "px";
-  while ((ci.scrollHeight > cz.clientHeight + 1 || ci.scrollWidth > cz.clientWidth + 1) && s > f.base * .42) { s -= .5; ci.style.fontSize = s + "px"; }
+  while ((ci.scrollHeight > cz.clientHeight + 1 || ci.scrollWidth > cz.clientWidth + 1) && s > f.base * .35) { s -= .5; ci.style.fontSize = s + "px"; }
+  // own layouts: let one-line bars grow to fill their width, then give back size if the page overflows
+  var fills = [].slice.call(ci.querySelectorAll(".pf-title,.pf-bar"));
+  fills.forEach(function(el){ el.style.fontSize = ""; var b = parseFloat(getComputedStyle(el).fontSize), v = b;
+    while (v < b * 1.9) { el.style.fontSize = (v + 1) + "px"; if (el.scrollWidth > el.clientWidth + 1) { el.style.fontSize = v + "px"; break; } v += 1; }
+    el.dataset.base = b; });
+  var guard = 200;
+  while (ci.scrollHeight > cz.clientHeight + 1 && guard-- > 0) {
+    var any = false;
+    fills.forEach(function(el){ var v = parseFloat(el.style.fontSize || 0), b = +el.dataset.base; if (v > b) { el.style.fontSize = (v - 1) + "px"; any = true; } });
+    if (!any) break;
+  }
 }
 function fitStage(){
   var t = T[G.tpl], node = t.kind === "signature" ? $("sigwrap") : t.kind === "quote" ? $("quote") : $("post");
@@ -1173,6 +1284,8 @@ function update(){
   $("seg-format").style.visibility = kind === "post" ? "" : "hidden";
   $("acts-post").hidden = kind !== "post"; $("acts-sig").hidden = kind !== "signature"; $("acts-quote").hidden = kind !== "quote";
   $("cap-card").hidden = kind !== "post";
+  var lb = document.querySelector('#seg-format button[data-v="landscape"]'); lb.disabled = !!t.own; lb.title = t.own ? "Not available for this template" : "";
+  if (t.own && G.format === "landscape") { G.format = "portrait"; [].forEach.call($("seg-format").children, function(x){ x.classList.toggle("on", x.dataset.v === "portrait"); }); }
   if (kind === "post") { renderPost(); renderPager(); $("g-tags").value = D().tags || ""; renderCaption(); }
   else { $("pager").hidden = true; if (kind === "signature") renderSig(); else renderQuote(); }
   fitStage(); persist();
@@ -1257,8 +1370,8 @@ function zipOrEach(files, zipName){
     return files.reduce(function(p, f){ return p.then(function(){ return saveBlob(f.name, f.blob); }); }, Promise.resolve()).then(function(){ toast(files.length + " PNGs saved"); });
   });
 }
-$("dl-formats").onclick = function(){ busy(true, "Rendering 4 formats…");
-  collect(Object.keys(FMT).map(function(k){ return {apply:function(){ G.format = k; }, name:fileName(k, page)}; }))
+$("dl-formats").onclick = function(){ busy(true, "Rendering all formats…");
+  collect(Object.keys(FMT).filter(function(k){ return !T[G.tpl].formats || T[G.tpl].formats.indexOf(k) >= 0; }).map(function(k){ return {apply:function(){ G.format = k; }, name:fileName(k, page)}; }))
     .then(function(files){ return zipOrEach(files, baseName() + "-all-formats.zip"); }).catch(function(e){ toast(exportErr(e)); }).then(function(){ busy(false); }); };
 $("dl-pages").onclick = function(){ var n = T[G.tpl].pages(D()); busy(true, "Rendering " + n + " slides…");
   collect(Array.apply(null, Array(n)).map(function(_, i){ return {apply:function(){ page = i; }, name:fileName(G.format, i)}; }))
