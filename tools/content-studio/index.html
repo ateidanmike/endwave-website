@@ -260,6 +260,77 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 #post.f-story .pf-hl{margin:.4em 0}
 #post.f-story .pf-logos{margin-bottom:.5em}
 #seg-format button:disabled{opacity:.35;cursor:not-allowed}
+/* reseller promo (own layout) */
+#post.t-reseller::before{background:
+  radial-gradient(ellipse 60% 40% at 90% 8%,rgba(255,255,255,.55),transparent 70%),
+  radial-gradient(ellipse 120% 30% at 50% 103%,rgba(120,200,255,.55),transparent 70%),
+  repeating-radial-gradient(ellipse 140% 60% at 50% 120%,rgba(255,255,255,.12) 0 3px,transparent 3px 60px),
+  linear-gradient(170deg,#eaf4ff 0%,#9cc9ff 22%,#2f7be6 48%,#0d4fc4 75%,#0a3aa0 100%)}
+#post .rp{width:100%;display:flex;flex-direction:column;gap:.45em;color:#fff;font-family:var(--font)}
+#post .rp-top{display:flex;align-items:center;justify-content:center;gap:.9em;background:rgba(255,255,255,.92);border-radius:.6em;padding:.4em .9em;box-shadow:0 .2em .8em rgba(10,47,143,.18)}
+#post .rp-brand{display:flex;align-items:center;gap:.55em;min-width:0}
+#post .rp-brand img{height:2.9em;max-width:6em;object-fit:contain}
+#post .rp-brand b{display:block;font-size:1.3em;font-weight:800;color:var(--r1);line-height:1.02;letter-spacing:-.02em}
+#post .rp-brand span{display:block;font-size:.72em;font-weight:700;font-style:italic;color:#1f6fe5}
+#post .rp-div{width:.12em;align-self:stretch;background:var(--r1);margin:.2em 0;border-radius:.1em;flex:none}
+#post .rp-ew{display:flex;flex-direction:column;align-items:center;gap:.15em;flex:none}
+#post .rp-ew img{height:1.7em}
+#post .rp-ew span{font-size:.5em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--r1)}
+#post .rp-hero{display:flex;align-items:stretch;gap:.6em}
+#post .rp-head{flex:1.35 1 0;background:linear-gradient(100deg,var(--r1) 0%,#1452c8 75%,rgba(20,82,200,0) 100%);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);padding:.35em 1.6em .4em .6em;border-radius:.5em 0 0 .5em}
+#post .rp-l1{font-size:2.25em;font-weight:800;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;text-shadow:0 .06em .12em rgba(0,0,0,.35)}
+#post .rp-l2{font-size:2.6em;font-weight:800;font-style:italic;text-transform:uppercase;line-height:.92;color:var(--r2);letter-spacing:-.01em;text-shadow:0 .06em .12em rgba(0,0,0,.35)}
+#post .rp-sub{font-size:1.05em;font-weight:800;font-style:italic;margin-top:.15em}
+#post .rp-tags{font-size:.88em;font-weight:800;font-style:italic;color:var(--r2);margin-top:.1em}
+#post .rp-side{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.3em;min-width:0}
+#post .rp-msg{font-size:.95em;font-weight:800;font-style:italic;color:var(--r1);text-align:center;line-height:1.15;background:rgba(255,255,255,.75);border-radius:.5em;padding:.35em .6em}
+#post .rp-photo{width:100%;height:4.4em;object-fit:cover;border-radius:.5em;border:.12em solid #fff}
+#post .rp-fibre{width:100%;height:3.6em}
+#post .rp-main{display:flex;gap:.45em;align-items:stretch}
+#post .rp-tables{flex:1 1 auto;display:flex;gap:.35em;align-items:stretch}
+#post .rp-tb{flex:1 1 auto;background:#fff;border-radius:.45em;padding-bottom:.25em;border:.1em solid var(--r1);box-shadow:0 .2em .6em rgba(10,47,143,.25);display:flex;flex-direction:column}
+#post .rp-tt{border-radius:.35em .35em 0 0;background:linear-gradient(180deg,#1f5fd6,var(--r1));color:#fff;text-align:center;font-weight:800;font-size:.8em;padding:.35em .3em;line-height:1.1}
+#post .rp-tb table{width:100%;border-collapse:collapse;color:#0b1f4d}
+#post .rp-tb th{background:#dbe8ff;font-size:.5em;font-weight:800;padding:.4em .45em;border:1px solid #b7cdf3;line-height:1.15;min-width:5.5em}
+#post .rp-tb td{font-size:.58em;font-weight:700;padding:.32em .35em;border:1px solid #c9d8f2;text-align:center;white-space:nowrap}
+#post .rp-tb td+td{font-size:.68em;font-weight:800}
+#post .rp-badges{flex:0 0 auto;width:7.2em;display:flex;flex-direction:column;gap:.35em}
+#post .rp-ratio{background:linear-gradient(180deg,#ffe14a,var(--r2));color:var(--r1);border-radius:.5em;text-align:center;padding:.3em .2em;box-shadow:0 .2em .5em rgba(0,0,0,.2)}
+#post .rp-ratio span{display:block;font-size:.66em;font-weight:800}
+#post .rp-ratio b{display:block;font-size:1.65em;font-weight:800;line-height:1}
+#post .rp-pop{background:var(--r1);border-radius:.5em;padding:.3em;text-align:center;box-shadow:0 .2em .5em rgba(0,0,0,.2)}
+#post .rp-poph{display:flex;align-items:center;gap:.25em;justify-content:center;font-size:.52em;font-weight:700;line-height:1.15;margin-bottom:.3em}
+#post .rp-poph svg{width:1.8em;height:1.8em;color:#ff5a3c;flex:none}
+#post .rp-popv{background:var(--r2);color:var(--r1);border-radius:.35em;font-weight:800;font-size:.66em;padding:.25em .2em;line-height:1.1}
+#post .rp-popv small{display:block;font-size:.85em}
+#post .rp-fee{background:#fff;border-radius:.5em;overflow:hidden;text-align:center;box-shadow:0 .2em .5em rgba(0,0,0,.2);border:.08em solid #e31b23}
+#post .rp-fee span{display:block;background:#e31b23;color:#fff;font-size:.56em;font-weight:800;font-style:italic;padding:.25em}
+#post .rp-fee b{display:block;color:var(--r1);font-size:1.12em;font-weight:800;padding:.15em .2em .2em;white-space:nowrap}
+#post .rp-banner{align-self:center;background:linear-gradient(180deg,#ffe14a,var(--r2));color:var(--r1);font-weight:800;font-style:italic;font-size:1.35em;padding:.15em 1.6em;border-radius:999px;box-shadow:0 .15em .5em rgba(0,0,0,.25);white-space:nowrap}
+#post .rp-banner em{color:#e31b23;font-style:italic}
+#post .rp-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35em}
+#post .rp-ft{display:flex;align-items:center;gap:.35em;background:linear-gradient(180deg,#123f9e,var(--r1));border:.08em solid rgba(255,255,255,.35);border-radius:.6em;padding:.35em .45em;font-weight:700;font-style:italic;font-size:.66em;line-height:1.1}
+#post .rp-ft i{flex:none;width:2em;height:2em;display:grid;place-items:center;color:var(--r2)}
+#post .rp-ft svg{width:1.9em;height:1.9em}
+#post .rp-bot{display:flex;align-items:center;gap:.6em;background:linear-gradient(90deg,var(--r1),#1452c8);border-radius:.6em;padding:.45em .7em;box-shadow:0 .2em .6em rgba(0,0,0,.25)}
+#post .rp-pitch{flex:1 1 auto;display:flex;align-items:center;gap:.45em;font-size:.66em;font-weight:700;font-style:italic;line-height:1.25;min-width:0}
+#post .rp-pitch svg{width:2.4em;height:2.4em;flex:none;background:#fff;color:var(--r1);border-radius:50%;padding:.35em}
+#post .rp-pitch em{color:var(--r2);font-style:italic}
+#post .rp-div2{width:.08em;align-self:stretch;background:rgba(255,255,255,.6);flex:none}
+#post .rp-call{display:flex;align-items:center;gap:.35em;flex:none}
+#post .rp-call svg{width:1.5em;height:1.5em;color:#fff}
+#post .rp-call span{display:block;font-size:.66em;font-weight:800}
+#post .rp-call b{display:block;font-size:1.3em;font-weight:800;color:var(--r2);line-height:1;white-space:nowrap}
+#post .rp-slogan{flex:none;max-width:7em;font-size:.68em;font-weight:800;font-style:italic;line-height:1.1;text-align:center;color:#fff}
+#post.f-story .rp{gap:.6em}
+#post.f-story .rp-main,#post.f-portrait .rp-main{flex-direction:column}
+#post.f-story .rp-badges,#post.f-portrait .rp-badges{width:100%;flex-direction:row}
+#post.f-story .rp-badges>div,#post.f-portrait .rp-badges>div{flex:1 1 0;display:flex;flex-direction:column;justify-content:center}
+#post.f-story .rp-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#post.f-story .rp-bot{flex-wrap:wrap;justify-content:center}
+#post.f-story .rp-div2{display:none}
+#post.f-story .rp-hero{flex-direction:column}
+#post.f-story .rp-head{clip-path:none;border-radius:.5em;padding:.4em .7em}
 /* dark theme */
 #post.dark{background:var(--navy-950)}
 #post.dark .glow{display:block}
@@ -495,6 +566,18 @@ var SERVICES = {
     tagline:"ISP billing that collects <em>the moment M-Pesa confirms.</em>",
     b:["Prepaid, postpaid & hotspot billing for ISPs", "M-Pesa, Airtel Money & card payments reconcile automatically", "Automatic SMS reminders for overdue accounts"],
     cta:"Try the demo: demo.endwaveafrica.com", ctaIcon:"globe"},
+  hostdom: {name:"Hosting & domains", icon:"globe", eb1:"NEW", t1:"Hosting &", t2:"Domains",
+    tagline:"Now from Endwave: <em>web hosting and domain registration.</em>",
+    b:["Register .co.ke, .com and more", "Host your website and business email", "Connectivity, hosting and domains from one provider"],
+    cta:"Get started: WhatsApp " + WA},
+  hosting: {name:"Web hosting", icon:"server", eb1:"NEW", t1:"Web", t2:"Hosting",
+    tagline:"Fast, secure hosting for your <em>website and business email.</em>",
+    b:["Websites and business email on one account", "SSL security and regular backups", "Local support from our team in Kenya, Uganda & Tanzania"],
+    cta:"Get hosted: WhatsApp " + WA},
+  domains: {name:"Domain registration", icon:"globe", eb1:"NEW", t1:"Domain", t2:"Registration",
+    tagline:"Claim your name online: <em>.co.ke, .com and more.</em>",
+    b:["Register .co.ke, .com and other extensions", "DNS management to point your domain anywhere", "Pair it with Endwave hosting and business email"],
+    cta:"Check your name: WhatsApp " + WA},
   ecommerce: {name:"Integrated e-commerce", icon:"cart", t1:"Integrated", t2:"E-commerce",
     tagline:"Sell online, get paid, <em>deliver.</em>",
     b:["A store on your own domain", "M-Pesa, Airtel Money & card checkout", "Inventory, orders & SMS order updates"],
@@ -528,7 +611,7 @@ T.spotlight = {name:"Service spotlight", group:"Every week", nameKey:"svc",
   defaults:function(){ var s = SERVICES.capacity; return {svc:"capacity", t1:s.t1, t2:s.t2, ebOn:true, eb1:"SERVICE", eb2:"Endwave " + s.name,
     tagline:s.tagline, b1:s.b[0], b2:s.b[1], b3:s.b[2], cta:s.cta, tags:"#Endwave #Connectivity #EastAfrica #Kenya #Uganda #Tanzania"}; },
   fields:[{sec:"Service"}, {k:"svc", type:"select", label:"Service", opts:SVC_OPTS, hint:"Picking a service fills in the text below from the Endwave website.",
-      on:function(d){ var s = SERVICES[d.svc]; d.t1 = s.t1; d.t2 = s.t2; d.eb2 = "Endwave " + s.name; d.tagline = s.tagline; d.b1 = s.b[0]; d.b2 = s.b[1]; d.b3 = s.b[2]; d.cta = s.cta; }},
+      on:function(d){ var s = SERVICES[d.svc]; d.t1 = s.t1; d.t2 = s.t2; d.eb1 = s.eb1 || "SERVICE"; d.eb2 = s.eb1 ? "Now available from Endwave" : "Endwave " + s.name; d.tagline = s.tagline; d.b1 = s.b[0]; d.b2 = s.b[1]; d.b3 = s.b[2]; d.cta = s.cta; }},
     {k:"tagline", type:"textarea", label:"Tagline", hint:"Wrap words in <em>…</em> to colour them orange."},
     {k:"b1", label:"Benefit 1"}, {k:"b2", label:"Benefit 2"}, {k:"b3", label:"Benefit 3"},
     {k:"cta", label:"Call to action"}].concat(HEAD),
@@ -624,6 +707,68 @@ T.pricetable = {name:"Pricing table flyer", group:"Every week", own:true, nameKe
     var low = (d.tiers || []).length ? d.tiers[d.tiers.length - 1] : null;
     return {x:"📶 " + d.title + (low ? ": from " + low.p + " per Mbps (" + low.r + ")" : "") + ". " + d.bar,
       long:"📶 " + d.title + "\n\n" + d.col2 + ":\n" + tiers + (lines(d.hl).length ? "\n\n" + lines(d.hl).map(function(x){ return "✅ " + x; }).join("\n") : "") + "\n\n📞 " + d.bar}; },
+  noContact:true
+};
+
+/* ---------- 1d. RESELLER PROMO (partner flyer, after the Realia Nethub flyer) ---------- */
+var RP_TABLES = [
+  {t:"IPT at Datacenter / POP / Endwave POPs", h1:"Capacity Range", h2:"Rate per Mbps (KSh)", rows:"50 to 500 Mbps | 85\n500 to 950 Mbps | 83\n1G to 4.5G | 79\n5G to 9.9G | 74\n10G to 14.9G | 68\n15G to 19.9G | 61\n20 G and above | 60"},
+  {t:"CDN", h1:"Capacity Range", h2:"Rate per Mbps (KSh)", rows:"50 to 500 Mbps | 65\n500 to 950 Mbps | 45\n1G to 4.5G | 35\n5G and above | 30"},
+  {t:"DIA", h1:"Capacity Range", h2:"Rate per Service (KSh)", rows:"50 to 450 Mbps | 110 plus L2\n400 to 950 Mbps | 100 plus L2\n1G to 1.5G | 90 plus L2\n1.6 G to 2.5G | 80 plus L2\n2.6 G and above | 75 plus L2"}
+];
+var RP_ICONS = ["gauge", "shield", "users", "net", "tower", "server"];
+T.reseller = {name:"Reseller promo (partners)", group:"Every week", own:true, nameKey:"pname", formats:["square","portrait","story"],
+  defaults:function(){ return {plogo:"", pname:"Your Company Name", ptag:"Connecting You Better", ewOn:true,
+    l1:"Endwave", l2:"Capacity", sub:"Wholesale Bandwidth for ISPs", tagsLine:"Reliable • Scalable • Affordable",
+    side:"Powering your area with world-class internet capacity", hero:"",
+    tables:clone(RP_TABLES),
+    ratioOn:true, ratioL:"Traffic Ratio", ratioV:"30:70", ratioS:"IPT:CDN",
+    popOn:true, popL:"Nearest Endwave POP", popV:"Your POP location", popS:"",
+    feeOn:true, feeL:"One-Time Setup Fee", feeV:"KSh 5,000",
+    banner:"Available on all <em>ATCs</em>", feats:"High Performance\nStable Connectivity\nCompetitive Rates\nScalable Solutions",
+    pitch:"Partner with <em>Your Company Name</em> today and grow your internet business.", _pn:"Your Company Name", phone:"07XX XXX XXX", slogan:"Endwave Capacity… Your Growth Partner!",
+    c1:"#0a2f8f", c2:"#ffd200", tags:"#EndwaveCapacity #Bandwidth #ISP #WISP #Kenya"}; },
+  fields:[{sec:"Your company"}, {k:"plogo", type:"image", label:"Your logo"}, {k:"pname", label:"Company name", on:function(d){ if (d._pn !== undefined) d.pitch = String(d.pitch).split(d._pn).join(d.pname); d._pn = d.pname; }},
+    {k:"ptag", label:"Your tagline"}, {k:"phone", label:"Contact number", half:1}, {k:"ewOn", type:"check", label:"Show Endwave logo"},
+    {sec:"Headline"}, {k:"l1", label:"Line 1", half:1}, {k:"l2", label:"Line 2 (yellow)", half:1}, {k:"sub", label:"Subtitle"}, {k:"tagsLine", label:"Tag line"},
+    {k:"side", type:"textarea", label:"Side message", hint:"e.g. Powering Eastlands with world-class internet capacity"},
+    {k:"hero", type:"image", label:"Side photo (optional, your own photo)"},
+    {sec:"Rate tables"}, {k:"tables", type:"rptables"},
+    {sec:"Side badges"}, {k:"ratioOn", type:"check", label:"Ratio badge"}, {k:"ratioL", label:"Label", third:1, show:"ratioOn"}, {k:"ratioV", label:"Value", third:1, show:"ratioOn"}, {k:"ratioS", label:"Under it", third:1, show:"ratioOn"},
+    {k:"popOn", type:"check", label:"Location badge"}, {k:"popL", label:"Label", third:1, show:"popOn"}, {k:"popV", label:"Location", third:1, show:"popOn"}, {k:"popS", label:"Note", third:1, show:"popOn"},
+    {k:"feeOn", type:"check", label:"Fee badge"}, {k:"feeL", label:"Label", half:1, show:"feeOn"}, {k:"feeV", label:"Amount", half:1, show:"feeOn"},
+    {sec:"Banner, features & contact"}, {k:"banner", label:"Banner", hint:"Wrap words in <em>…</em> to colour them red."},
+    {k:"feats", type:"textarea", label:"Features (up to 4, one per line)"},
+    {k:"pitch", type:"textarea", label:"Bottom message", hint:"Wrap words in <em>…</em> to colour them yellow."}, {k:"slogan", label:"Slogan"},
+    {sec:"Colours"}, {k:"c1", type:"color", label:"Main blue", half:1}, {k:"c2", type:"color", label:"Highlight yellow", half:1}],
+  header:function(){ return {eb:null, t1:"", t2:""}; },
+  body:function(d){
+    var tables = (d.tables || []).map(function(tb){
+      var rows = lines(tb.rows).map(function(r){ var p = r.split("|"); return '<tr><td>' + esc((p[0] || "").trim()) + '</td><td>' + esc((p.slice(1).join("|") || "").trim()) + '</td></tr>'; }).join("");
+      return '<div class="rp-tb"><div class="rp-tt">' + esc(tb.t) + '</div><table><tr><th>' + esc(tb.h1) + '</th><th>' + esc(tb.h2) + '</th></tr>' + rows + '</table></div>'; }).join("");
+    var side = (d.ratioOn ? '<div class="rp-ratio"><span>' + esc(d.ratioL) + '</span><b>' + esc(d.ratioV) + '</b><span>' + esc(d.ratioS) + '</span></div>' : "") +
+      (d.popOn ? '<div class="rp-pop"><div class="rp-poph">' + ic("pin") + '<span>' + esc(d.popL) + '</span></div><div class="rp-popv">' + esc(d.popV) + (d.popS ? '<small>' + esc(d.popS) + '</small>' : "") + '</div></div>' : "") +
+      (d.feeOn ? '<div class="rp-fee"><span>' + esc(d.feeL) + '</span><b>' + esc(d.feeV) + '</b></div>' : "");
+    var feats = lines(d.feats).slice(0, 4).map(function(f, i){ return '<div class="rp-ft"><i>' + ic(RP_ICONS[i]) + '</i><span>' + esc(f) + '</span></div>'; }).join("");
+    var heroR = d.hero ? '<img class="rp-photo" src="' + d.hero + '" alt="">' :
+      '<svg class="rp-fibre" viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="5">' +
+      ["#ffd200","#ff6a00","#ffffff","#5ec8ff","#e31b23","#7cf0a8"].map(function(c, i){ return '<path d="M0 ' + (150 - i*6) + ' C 120 ' + (140 - i*14) + ', 200 ' + (60 + i*8) + ', 300 ' + (20 + i*9) + '" stroke="' + c + '" opacity=".9"/>'; }).join("") +
+      '</g><g fill="#fff">' + [40,95,150,205,262].map(function(x, i){ return '<circle cx="' + x + '" cy="' + (120 - i*22) + '" r="3.5" opacity=".9"/>'; }).join("") + '</g></svg>';
+    return '<div class="rp" style="--r1:' + esc(d.c1 || "#0a2f8f") + ';--r2:' + esc(d.c2 || "#ffd200") + '">' +
+      '<div class="rp-top"><div class="rp-brand">' + (d.plogo ? '<img src="' + d.plogo + '" alt="">' : "") + '<div><b>' + esc(d.pname) + '</b>' + (d.ptag ? '<span>' + esc(d.ptag) + '</span>' : "") + '</div></div>' +
+        (d.ewOn ? '<i class="rp-div"></i><div class="rp-ew"><img src="' + IMG.logoH + '" alt="Endwave"><span>Authorised capacity partner</span></div>' : "") + '</div>' +
+      '<div class="rp-hero"><div class="rp-head"><div class="rp-l1">' + esc(d.l1) + '</div><div class="rp-l2">' + esc(d.l2) + '</div><div class="rp-sub">' + esc(d.sub) + '</div>' + (d.tagsLine ? '<div class="rp-tags">' + esc(d.tagsLine) + '</div>' : "") + '</div>' +
+        '<div class="rp-side">' + (d.side ? '<div class="rp-msg">' + esc(d.side) + '</div>' : "") + heroR + '</div></div>' +
+      '<div class="rp-main"><div class="rp-tables">' + tables + '</div>' + (side ? '<div class="rp-badges">' + side + '</div>' : "") + '</div>' +
+      (d.banner ? '<div class="rp-banner">' + richEm(d.banner) + '</div>' : "") +
+      (feats ? '<div class="rp-feats">' + feats + '</div>' : "") +
+      '<div class="rp-bot"><div class="rp-pitch">' + ic("head") + '<span>' + richEm(d.pitch) + '</span></div><i class="rp-div2"></i><div class="rp-call">' + ic("phone") + '<div><span>Contact us:</span><b>' + esc(d.phone) + '</b></div></div>' +
+        (d.slogan ? '<div class="rp-slogan">' + esc(d.slogan) + '</div>' : "") + '</div></div>'; },
+  caption:function(d){
+    var t = (d.tables || []).map(function(tb){ return "📊 " + tb.t + " (" + tb.h2 + ")\n" + lines(tb.rows).map(function(r){ var p = r.split("|"); return "• " + (p[0] || "").trim() + ": " + (p.slice(1).join("|") || "").trim(); }).join("\n"); }).join("\n\n");
+    var extras = [d.ratioOn ? "🔁 " + d.ratioL + ": " + d.ratioV + " " + d.ratioS : "", d.popOn ? "📍 " + d.popL + ": " + d.popV + (d.popS ? " " + d.popS : "") : "", d.feeOn ? "💳 " + d.feeL + ": " + d.feeV : ""].filter(Boolean).join("\n");
+    return {x:"🚀 " + d.l1 + " " + d.l2 + " from " + d.pname + ": " + d.sub.toLowerCase() + ". " + plain(d.banner) + ". 📞 " + d.phone,
+      long:"🚀 " + d.l1 + " " + d.l2 + ": " + d.sub + "\n" + d.tagsLine + "\n\n" + (d.side ? d.side + ".\n\n" : "") + t + (extras ? "\n\n" + extras : "") + "\n\n✅ " + plain(d.banner) + "\n\n" + plain(d.pitch) + "\n📞 " + d.phone + "\n\n" + d.slogan}; },
   noContact:true
 };
 
@@ -865,7 +1010,7 @@ T.holiday = {name:"Holiday greeting", group:"Brand & trust", nameKey:"occ",
 var OFFICES = {ke:["Kenya", "kenya@endwaveafrica.com"], ug:["Uganda", "uganda@endwaveafrica.com"], tz:["Tanzania", "tz@endwaveafrica.com"]};
 T.signature = {name:"Email signature", group:"Beyond social posts", kind:"signature", nameKey:"name",
   defaults:function(){ return {name:"Full Name", role:"Job Title", office:"ke", phone:WA, email:"name@endwaveafrica.com", wa:true,
-    web:"www.endwaveafrica.com", linkedin:"", logoUrl:"https://ateidanmike.github.io/endwave-website/assets/endwave-logo.png", tagline:"Capacity · Voice · Call centres · SMS · Billing · E-commerce", disclaimer:""}; },
+    web:"www.endwaveafrica.com", linkedin:"", logoUrl:"https://ateidanmike.github.io/endwave-website/assets/endwave-logo.png", tagline:"Capacity · Voice · Call centres · SMS · Billing · E-commerce · Hosting · Domains", disclaimer:""}; },
   fields:[{sec:"Person"}, {k:"name", label:"Full name"}, {k:"role", label:"Job title"},
     {k:"office", type:"select", label:"Office", opts:[["ke","Kenya"],["ug","Uganda"],["tz","Tanzania"]], half:1}, {k:"phone", label:"Phone", half:1},
     {k:"wa", type:"check", label:"Phone is on WhatsApp"}, {k:"email", label:"Email"},
@@ -911,13 +1056,13 @@ function cap1(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 /* ===================================================================
    STATE
    =================================================================== */
-var G = store("ew-studio-global") || {};
+var G = store(window.STUDIO_ONLY ? "ew-partner-global" : "ew-studio-global") || {};
 G = Object.assign({tpl:"spotlight", format:"square", theme:"light", blogo:true, ratio:1, platform:"linkedin",
   footer:{ke:true, ug:true, tz:true, wa:true, asn:true, web:false}}, G);
 if (!T[G.tpl]) G.tpl = "spotlight";
 var DATA = {}, page = 0, captionDirty = false, loadedDraft = "";
 function D(){ var k = G.tpl; if (!DATA[k]) { DATA[k] = Object.assign(T[k].defaults(), store("ew-studio-last-" + k) || {}); } return DATA[k]; }
-var saveT; function persist(){ clearTimeout(saveT); saveT = setTimeout(function(){ store("ew-studio-global", G); var ok = store("ew-studio-last-" + G.tpl, D()); }, 300); }
+var saveT; function persist(){ clearTimeout(saveT); saveT = setTimeout(function(){ store(window.STUDIO_ONLY ? "ew-partner-global" : "ew-studio-global", G); var ok = store("ew-studio-last-" + G.tpl, D()); }, 300); }
 
 /* ===================================================================
    FORM
@@ -981,6 +1126,7 @@ function fieldEl(f, d){
   if (type === "slides") return slidesField(f, d);
   if (type === "items") return itemsField(f, d);
   if (type === "tiers") return tiersField(f, d);
+  if (type === "rptables") return rpTablesField(f, d);
   if (type === "range") { wrap = document.createElement("label"); wrap.className = "f"; wrap.appendChild(document.createTextNode(f.label));
     var rg = document.createElement("input"); rg.type = "range"; rg.min = f.min; rg.max = f.max; rg.value = d[f.k]; rg.oninput = function(){ D()[f.k] = +rg.value; update(); }; wrap.appendChild(rg); return wrap; }
   if (type === "capline") return caplineField(f, d);
@@ -1080,6 +1226,17 @@ function tiersField(){
       r.appendChild(inp("text", it.p, "Price", function(v){ it.p = v; update(); }));
       box.appendChild(r); }
   }, function(){ if (D().tiers.length >= 8) { toast("Up to 8 tiers"); return; } D().tiers.push({n:"New tier", r:"", p:""}); }, "+ Add tier");
+}
+function rpTablesField(){
+  return listEditor(function(){ return D().tables; }, {
+    title:function(i){ return "Table " + (i+1); },
+    body:function(box, it){ box.appendChild(inp("text", it.t, "Table title", function(v){ it.t = v; update(); }));
+      var r = document.createElement("div"); r.className = "row2";
+      r.appendChild(inp("text", it.h1, "Left heading", function(v){ it.h1 = v; update(); })); r.appendChild(inp("text", it.h2, "Right heading", function(v){ it.h2 = v; update(); }));
+      box.appendChild(r);
+      var ta = inp("textarea", it.rows, "One row per line: range | price", function(v){ it.rows = v; update(); }); ta.style.minHeight = "120px"; box.appendChild(ta);
+      var h = document.createElement("p"); h.className = "hint"; h.textContent = "One row per line, range and price separated by | (for example: 50 to 500 Mbps | 85)"; box.appendChild(h); }
+  }, function(){ if (D().tables.length >= 3) { toast("Up to 3 tables"); return; } D().tables.push({t:"New table", h1:"Capacity Range", h2:"Rate per Mbps (KSh)", rows:"50 to 500 Mbps | 0"}); }, "+ Add table");
 }
 function caplineField(){
   var w = document.createElement("div"); w.className = "item";
@@ -1294,11 +1451,14 @@ function update(){
 /* ===================================================================
    GLOBAL CONTROLS
    =================================================================== */
+var ONLY = window.STUDIO_ONLY || null;
+if (ONLY) { ORDER = ORDER.filter(function(k){ return ONLY.indexOf(k) >= 0; }); if (ONLY.indexOf(G.tpl) < 0) G.tpl = ONLY[0]; if (G.format === "landscape") G.format = "square"; }
 (function(){
   var sel = $("tpl"), groups = {};
   ORDER.forEach(function(k){ var g = T[k].group; if (!groups[g]) { groups[g] = document.createElement("optgroup"); groups[g].label = g; sel.appendChild(groups[g]); }
     var o = document.createElement("option"); o.value = k; o.textContent = T[k].name; groups[g].appendChild(o); });
-  var o2 = document.createElement("option"); o2.value = "__partner"; o2.textContent = "Partnership announcement ↗"; groups["When something happens"].appendChild(o2);
+  if (groups["When something happens"]) { var o2 = document.createElement("option"); o2.value = "__partner"; o2.textContent = "Partnership announcement ↗"; groups["When something happens"].appendChild(o2); }
+  if (ONLY && ORDER.length === 1) sel.hidden = true;
   sel.value = G.tpl;
   sel.onchange = function(){
     if (sel.value === "__partner") { sel.value = G.tpl; var a = document.createElement("a"); a.href = "../partnership-generator/"; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); toast("The partnership generator opens in its own page"); return; }
