@@ -960,7 +960,7 @@ T.milestone = {name:"Milestone", group:"Brand & trust", nameKey:"num",
 
 /* ---------- 10. HIRING ---------- */
 T.hiring = {name:"Hiring post", group:"Brand & trust", nameKey:"role",
-  defaults:function(){ return {t1:"We're", t2:"Hiring", ebOn:true, eb1:"JOIN US", eb2:"Endwave NextGen Worldwide",
+  defaults:function(){ return {t1:"We're", t2:"Hiring", ebOn:true, eb1:"JOIN US", eb2:"Endwave",
     role:"Network Operations (NOC) Engineer", loc:"Nairobi, Kenya", type:"Full-time", dept:"Network",
     reqs:"Diploma or degree in IT, telecoms or engineering\n2+ years in an ISP or carrier NOC\nHands-on with BGP, MikroTik and fibre networks\nWilling to work shifts", apply:"Send your CV to kenya@endwaveafrica.com", deadline:isoIn(21),
     tags:"#Endwave #Hiring #Jobs #NairobiJobs #Telecoms"}; },
@@ -1032,7 +1032,7 @@ T.quote = {name:"Capacity quote (A4)", group:"Beyond social posts", kind:"quote"
     delivery:"Fibre hand-off", dc:"", term:12, mbps:100,
     items:[{d:"Dedicated internet capacity, 100 Mbps (Starter tier)", q:100, u:"Mbps", p:190, t:"m"}, {d:"Port activation", q:1, u:"once", p:10000, t:"o"}],
     notes:"Prices are indicative until site feasibility and routes are confirmed.\nRecurring charges are billed monthly in advance.\nNothing is due to request this quote; activation is invoiced on confirmation.",
-    by:"Your Name", byRole:"Sales, Endwave NextGen Worldwide", pay:""}; },
+    by:"Your Name", byRole:"Sales, Endwave", pay:""}; },
   fields:[{sec:"Quote"}, {k:"no", label:"Quote number", half:1}, {k:"date", type:"date", label:"Date", half:1}, {k:"valid", type:"number", label:"Valid for (days)", half:1}, {k:"term", type:"number", label:"Contract term (months)", half:1},
     {sec:"Client"}, {k:"company", label:"Company"}, {k:"contact", label:"Contact person"}, {k:"cemail", label:"Email", half:1}, {k:"cphone", label:"Phone", half:1},
     {sec:"Site & pricing"}, {k:"site", label:"Site / hand-off location"},
@@ -1350,7 +1350,7 @@ function sigHTML(d, logo){
     '<td style="padding:0 0 0 18px;vertical-align:middle">' +
       '<div style="font-size:16px;font-weight:bold;color:#0d1b3a">' + esc(d.name) + '</div>' +
       '<div style="font-size:13px;font-weight:bold;color:#ff6a00;padding-bottom:2px">' + esc(d.role) + '</div>' +
-      '<div style="font-size:12px;color:#5b6885;padding-bottom:6px">Endwave NextGen Worldwide &middot; ' + esc(o[0]) + '</div>' +
+      '<div style="font-size:12px;color:#5b6885;padding-bottom:6px">Endwave &middot; ' + esc(o[0]) + '</div>' +
       '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">' +
         (d.phone ? row("T", '<a href="tel:' + esc(tel) + '" ' + a + '>' + esc(d.phone) + '</a>' + (d.wa ? ' &nbsp;<a href="https://wa.me/' + esc(wa) + '" style="color:#1f9d55;text-decoration:none;font-weight:bold">WhatsApp</a>' : "")) : "") +
         (d.email ? row("E", '<a href="mailto:' + esc(d.email) + '" ' + a + '>' + esc(d.email) + '</a>') : "") +
