@@ -54,7 +54,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 def nav(active):
     def on(p): return ' class="on"' if p == active else ""
     return f"""<header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Endwave home"><img src="assets/endwave-logo-light.png" alt="Endwave NextGen Worldwide" width="202" height="42"></a>
+  <a class="brand" href="index.html" aria-label="Endwave home"><img src="assets/endwave-logo-light.png?v=2" alt="Endwave NextGen Worldwide" width="202" height="42"></a>
   <ul class="menu" id="menu">
     <li><a href="index.html"{on('home')}>Home</a></li>
     <li class="dd"><button type="button" aria-expanded="false">Products {I('chev','chev')}</button>
@@ -92,7 +92,7 @@ def nav(active):
 
 FOOTER = f"""<footer><div class="wrap">
   <div class="f-top">
-    <div class="f-brand"><img src="assets/endwave-logo-light.png" alt="Endwave NextGen Worldwide" width="270" height="56">
+    <div class="f-brand"><img src="assets/endwave-logo-light.png?v=2" alt="Endwave NextGen Worldwide" width="270" height="56">
       <p>Capacity, voice, call centres, bulk SMS, billing and e-commerce for operators and businesses across Kenya, Uganda and Tanzania.</p>
       <q>Six services. One network for Africa.</q></div>
     <div><h6>Platforms</h6><ul>
@@ -181,8 +181,8 @@ def page(title, desc, active, body, fn="index.html"):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE}/assets/og-image.png">
-{head_extra(fn, active)}<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+{head_extra(fn, active)}<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v={VER}">
@@ -230,5 +230,5 @@ prio = {"index.html": "1.0", "capacity.html": "0.9", "contact.html": "0.8", "pri
 files = [f for f in list(PAGES) + [products.PRODUCTS[k]["file"] for k in products.ORDER] if f != "404.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f'  <url><loc>{SITE}/{"" if f == "index.html" else f}</loc><lastmod>{today}</lastmod><priority>{prio.get(f, "0.7")}</priority></url>\n' for f in files) + "</urlset>\n")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: {SITE}/sitemap.xml\n")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_src/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n")
 print("built sitemap.xml, robots.txt")
