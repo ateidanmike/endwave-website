@@ -527,7 +527,8 @@ function fmtT(s){ return s || ""; }
 function initials(n){ return String(n || "?").trim().split(/\s+/).slice(0,2).map(function(w){ return w[0] || ""; }).join("").toUpperCase(); }
 function slug(s){ return String(s || "post").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "post"; }
 function toast(m){ var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove("show"); }, 2600); }
-function store(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return v === undefined ? null : false; } }
+function fixOld(s){ return s == null ? s : String(s).split("799 611 864").join("792 000 088").split("799611864").join("792000088").split("07XX XXX XXX").join("+254 792 000 088"); }
+function store(k, v){ try { if (v === undefined) return JSON.parse(fixOld(localStorage.getItem(k)) || "null"); localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return v === undefined ? null : false; } }
 function flag(c){ return IMG[c] ? '<img class="k-flag" src="' + IMG[c] + '" alt="">' : ""; }
 var CK = '<span class="ck">' + ic("check") + '</span>';
 function li(t){ return '<div class="k-li">' + CK + '<span>' + esc(t) + '</span></div>'; }
@@ -727,7 +728,7 @@ T.reseller = {name:"Reseller promo (partners)", group:"Every week", own:true, na
     popOn:true, popL:"Nearest Endwave POP", popV:"Your POP location", popS:"",
     feeOn:true, feeL:"One-Time Setup Fee", feeV:"KSh 5,000",
     banner:"Available on all <em>ATCs</em>", feats:"High Performance\nStable Connectivity\nCompetitive Rates\nScalable Solutions",
-    pitch:"Partner with <em>Your Company Name</em> today and grow your internet business.", _pn:"Your Company Name", phone:"07XX XXX XXX", slogan:"Endwave Capacity… Your Growth Partner!",
+    pitch:"Partner with <em>Your Company Name</em> today and grow your internet business.", _pn:"Your Company Name", phone:"+254 792 000 088", slogan:"Endwave Capacity… Your Growth Partner!",
     c1:"#0a2f8f", c2:"#ffd200", tags:"#EndwaveCapacity #Bandwidth #ISP #WISP #Kenya"}; },
   fields:[{sec:"Your company"}, {k:"plogo", type:"image", label:"Your logo"}, {k:"pname", label:"Company name", on:function(d){ if (d._pn !== undefined) d.pitch = String(d.pitch).split(d._pn).join(d.pname); d._pn = d.pname; }},
     {k:"ptag", label:"Your tagline"}, {k:"phone", label:"Contact number", half:1}, {k:"ewOn", type:"check", label:"Show Endwave logo"},
