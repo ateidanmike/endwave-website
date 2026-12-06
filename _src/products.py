@@ -16,7 +16,7 @@ PRODUCTS = {
   eyebrow="Bulk SMS",
   h1='One API for every message you <span class="grad-t">send customers.</span>',
   lead="Send payment reminders, one-time passwords, alerts and campaigns under your own brand name, from a web portal or straight from your systems through our API, across Kenya, Uganda and Tanzania.",
-  cta2=("Talk to sales", "https://wa.me/254799611864"),
+  cta2=("Talk to sales", "https://wa.me/254792000088"),
   chips=["Registered sender IDs", "Web portal & REST API", "Delivery reports", "KE, UG &amp; TZ"],
   mock=f'''<div class="win"><div class="win-b"><i></i><i></i><i></i><span>api · bulk sms</span></div><div class="win-c">
 <div class="tabs-mini"><span class="on">SMS</span><span>OTP</span><span>Alerts</span><span>Campaigns</span></div>
@@ -73,7 +73,7 @@ PRODUCTS = {
   eyebrow="VoIP, MMS & voice",
   h1='Business voice on <span class="grad-t">your own network.</span>',
   lead="Replace legacy lines with SIP trunks and a hosted PBX, keep your existing numbers and add local numbers in Kenya, Uganda and Tanzania, all carried on the same network as your internet.",
-  cta2=("Talk to sales", "https://wa.me/254799611864"),
+  cta2=("Talk to sales", "https://wa.me/254792000088"),
   chips=["SIP trunks", "Hosted PBX", "Number porting", "Local numbers in KE, UG &amp; TZ"],
   mock='''<div class="win"><div class="win-b"><i></i><i></i><i></i><span>hosted pbx · extensions</span></div><div class="win-c">
 <div class="kpis"><div class="kpi"><small>Extensions</small><b>48</b></div><div class="kpi"><small>Live calls</small><b>7<em>●</em></b></div><div class="kpi"><small>Numbers</small><b>3</b></div></div>
@@ -179,7 +179,7 @@ PRODUCTS = {
   eyebrow="Integrated e-commerce",
   h1='Sell online, get paid, <span class="grad-t">deliver.</span>',
   lead="An online store on your own domain with mobile money and card checkout, stock and order tracking, and SMS updates to customers at every step, connected to Endwave billing and messaging.",
-  cta2=("Talk to sales", "https://wa.me/254799611864"),
+  cta2=("Talk to sales", "https://wa.me/254792000088"),
   chips=["Your own domain", "M-Pesa, Airtel Money & cards", "Inventory & orders", "SMS order updates"],
   mock='''<div class="win"><div class="win-b"><i></i><i></i><i></i><span>shop.yourbrand.co.ke · orders</span></div><div class="win-c">
 <div class="kpis"><div class="kpi"><small>Orders today</small><b>38</b></div><div class="kpi"><small>Revenue</small><b>KES 186K</b></div><div class="kpi"><small>Low stock</small><b>4</b></div></div>
@@ -318,7 +318,7 @@ def render(key):
       <span class="eyebrow" style="position:relative">{p["name"].replace("&", "&amp;")}</span>
       <h2>Tell us what you need. We'll send one quotation.</h2>
       <p>Share your volumes and countries and we'll reply within one business day with pricing and next steps.</p>
-      <div class="cta-row"><a class="btn btn-w" href="contact.html?svc={p["svc"]}">Get a quote {ARROW}</a><a class="btn btn-g" href="https://wa.me/254799611864" target="_blank" rel="noopener">{I("wa")} WhatsApp us</a></div>
+      <div class="cta-row"><a class="btn btn-w" href="contact.html?svc={p["svc"]}">Get a quote {ARROW}</a><a class="btn btn-g" href="https://wa.me/254792000088" target="_blank" rel="noopener">{I("wa")} WhatsApp us</a></div>
       {platform}
     </div>
   </div>

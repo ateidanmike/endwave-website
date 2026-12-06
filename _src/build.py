@@ -117,12 +117,12 @@ FOOTER = f"""<footer><div class="wrap">
       <li><a href="mailto:kenya@endwaveafrica.com">kenya@endwaveafrica.com</a></li>
       <li><a href="mailto:uganda@endwaveafrica.com">uganda@endwaveafrica.com</a></li>
       <li><a href="mailto:tz@endwaveafrica.com">tz@endwaveafrica.com</a></li>
-      <li><a href="tel:+254799611864">+254 799 611 864</a></li>
+      <li><a href="tel:+254792000088">+254 792 000 088</a></li>
       <li><a href="contact.html">Contact page</a></li></ul></div>
   </div>
   <div class="f-big" aria-hidden="true">ENDWAVE</div>
   <div class="f-bot"><span>© 2026 Endwave NextGen Worldwide. All rights reserved. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span><span class="mono">AS329846 · Kenya · Uganda · Tanzania</span>
-    <div class="f-soc"><a href="mailto:kenya@endwaveafrica.com" aria-label="Email">{I('mail')}</a><a href="https://wa.me/254799611864" target="_blank" rel="noopener" aria-label="WhatsApp">{I('wa')}</a></div></div>
+    <div class="f-soc"><a href="mailto:kenya@endwaveafrica.com" aria-label="Email">{I('mail')}</a><a href="https://wa.me/254792000088" target="_blank" rel="noopener" aria-label="WhatsApp">{I('wa')}</a></div></div>
 </div></footer>"""
 
 CM = ('<span class="cm">' + ''.join(f'<span title="{n}"><svg aria-hidden="true"><use href="#i-map-{c}"/></svg>{c.upper()}</span>' for c, n in [('ke', 'Kenya'), ('ug', 'Uganda'), ('tz', 'Tanzania')]) + '</span>')
@@ -137,10 +137,10 @@ ORG = {
     {"@type": "Organization", "@id": SITE + "/#org", "name": "Endwave NextGen Worldwide", "alternateName": "Endwave",
      "url": SITE + "/", "logo": SITE + "/assets/endwave-logo-stacked.png", "image": SITE + "/assets/og-image.png",
      "description": "Wholesale internet capacity, VoIP and voice, call centres, bulk SMS, billing systems and e-commerce across Kenya, Uganda and Tanzania.",
-     "email": "kenya@endwaveafrica.com", "telephone": "+254799611864",
+     "email": "kenya@endwaveafrica.com", "telephone": "+254792000088",
      "areaServed": [{"@type": "Country", "name": n} for n in ("Kenya", "Uganda", "Tanzania")],
      "contactPoint": [
-       {"@type": "ContactPoint", "contactType": "sales", "email": "kenya@endwaveafrica.com", "telephone": "+254799611864", "areaServed": "KE", "availableLanguage": ["English", "Swahili"]},
+       {"@type": "ContactPoint", "contactType": "sales", "email": "kenya@endwaveafrica.com", "telephone": "+254792000088", "areaServed": "KE", "availableLanguage": ["English", "Swahili"]},
        {"@type": "ContactPoint", "contactType": "sales", "email": "uganda@endwaveafrica.com", "areaServed": "UG", "availableLanguage": "English"},
        {"@type": "ContactPoint", "contactType": "sales", "email": "tz@endwaveafrica.com", "areaServed": "TZ", "availableLanguage": ["English", "Swahili"]}],
      "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
