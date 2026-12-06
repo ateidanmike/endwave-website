@@ -567,6 +567,18 @@ var SERVICES = {
     tagline:"ISP billing that collects <em>the moment M-Pesa confirms.</em>",
     b:["Prepaid, postpaid & hotspot billing for ISPs", "M-Pesa, Airtel Money & card payments reconcile automatically", "Automatic SMS reminders for overdue accounts"],
     cta:"Try the demo: demo.endwaveafrica.com", ctaIcon:"globe"},
+  hostdom: {name:"Hosting & domains", icon:"globe", eb1:"NEW", t1:"Hosting &", t2:"Domains",
+    tagline:"Now from Endwave: <em>web hosting and domain registration.</em>",
+    b:["Register .co.ke, .com and more", "Host your website and business email", "Connectivity, hosting and domains from one provider"],
+    cta:"Get started: WhatsApp " + WA},
+  hosting: {name:"Web hosting", icon:"server", eb1:"NEW", t1:"Web", t2:"Hosting",
+    tagline:"Fast, secure hosting for your <em>website and business email.</em>",
+    b:["Websites and business email on one account", "SSL security and regular backups", "Local support from our team in Kenya, Uganda & Tanzania"],
+    cta:"Get hosted: WhatsApp " + WA},
+  domains: {name:"Domain registration", icon:"globe", eb1:"NEW", t1:"Domain", t2:"Registration",
+    tagline:"Claim your name online: <em>.co.ke, .com and more.</em>",
+    b:["Register .co.ke, .com and other extensions", "DNS management to point your domain anywhere", "Pair it with Endwave hosting and business email"],
+    cta:"Check your name: WhatsApp " + WA},
   ecommerce: {name:"Integrated e-commerce", icon:"cart", t1:"Integrated", t2:"E-commerce",
     tagline:"Sell online, get paid, <em>deliver.</em>",
     b:["A store on your own domain", "M-Pesa, Airtel Money & card checkout", "Inventory, orders & SMS order updates"],
@@ -600,7 +612,7 @@ T.spotlight = {name:"Service spotlight", group:"Every week", nameKey:"svc",
   defaults:function(){ var s = SERVICES.capacity; return {svc:"capacity", t1:s.t1, t2:s.t2, ebOn:true, eb1:"SERVICE", eb2:"Endwave " + s.name,
     tagline:s.tagline, b1:s.b[0], b2:s.b[1], b3:s.b[2], cta:s.cta, tags:"#Endwave #Connectivity #EastAfrica #Kenya #Uganda #Tanzania"}; },
   fields:[{sec:"Service"}, {k:"svc", type:"select", label:"Service", opts:SVC_OPTS, hint:"Picking a service fills in the text below from the Endwave website.",
-      on:function(d){ var s = SERVICES[d.svc]; d.t1 = s.t1; d.t2 = s.t2; d.eb2 = "Endwave " + s.name; d.tagline = s.tagline; d.b1 = s.b[0]; d.b2 = s.b[1]; d.b3 = s.b[2]; d.cta = s.cta; }},
+      on:function(d){ var s = SERVICES[d.svc]; d.t1 = s.t1; d.t2 = s.t2; d.eb1 = s.eb1 || "SERVICE"; d.eb2 = s.eb1 ? "Now available from Endwave" : "Endwave " + s.name; d.tagline = s.tagline; d.b1 = s.b[0]; d.b2 = s.b[1]; d.b3 = s.b[2]; d.cta = s.cta; }},
     {k:"tagline", type:"textarea", label:"Tagline", hint:"Wrap words in <em>…</em> to colour them orange."},
     {k:"b1", label:"Benefit 1"}, {k:"b2", label:"Benefit 2"}, {k:"b3", label:"Benefit 3"},
     {k:"cta", label:"Call to action"}].concat(HEAD),
@@ -949,7 +961,7 @@ T.milestone = {name:"Milestone", group:"Brand & trust", nameKey:"num",
 
 /* ---------- 10. HIRING ---------- */
 T.hiring = {name:"Hiring post", group:"Brand & trust", nameKey:"role",
-  defaults:function(){ return {t1:"We're", t2:"Hiring", ebOn:true, eb1:"JOIN US", eb2:"Endwave NextGen Worldwide",
+  defaults:function(){ return {t1:"We're", t2:"Hiring", ebOn:true, eb1:"JOIN US", eb2:"Endwave",
     role:"Network Operations (NOC) Engineer", loc:"Nairobi, Kenya", type:"Full-time", dept:"Network",
     reqs:"Diploma or degree in IT, telecoms or engineering\n2+ years in an ISP or carrier NOC\nHands-on with BGP, MikroTik and fibre networks\nWilling to work shifts", apply:"Send your CV to kenya@endwaveafrica.com", deadline:isoIn(21),
     tags:"#Endwave #Hiring #Jobs #NairobiJobs #Telecoms"}; },
@@ -999,7 +1011,7 @@ T.holiday = {name:"Holiday greeting", group:"Brand & trust", nameKey:"occ",
 var OFFICES = {ke:["Kenya", "kenya@endwaveafrica.com"], ug:["Uganda", "uganda@endwaveafrica.com"], tz:["Tanzania", "tz@endwaveafrica.com"]};
 T.signature = {name:"Email signature", group:"Beyond social posts", kind:"signature", nameKey:"name",
   defaults:function(){ return {name:"Full Name", role:"Job Title", office:"ke", phone:WA, email:"name@endwaveafrica.com", wa:true,
-    web:"www.endwaveafrica.com", linkedin:"", logoUrl:"https://ateidanmike.github.io/endwave-website/assets/endwave-logo.png", tagline:"Capacity · Voice · Call centres · SMS · Billing · E-commerce", disclaimer:""}; },
+    web:"www.endwaveafrica.com", linkedin:"", logoUrl:"https://ateidanmike.github.io/endwave-website/assets/endwave-logo.png", tagline:"Capacity · Voice · Call centres · SMS · Billing · E-commerce · Hosting · Domains", disclaimer:""}; },
   fields:[{sec:"Person"}, {k:"name", label:"Full name"}, {k:"role", label:"Job title"},
     {k:"office", type:"select", label:"Office", opts:[["ke","Kenya"],["ug","Uganda"],["tz","Tanzania"]], half:1}, {k:"phone", label:"Phone", half:1},
     {k:"wa", type:"check", label:"Phone is on WhatsApp"}, {k:"email", label:"Email"},
@@ -1021,7 +1033,7 @@ T.quote = {name:"Capacity quote (A4)", group:"Beyond social posts", kind:"quote"
     delivery:"Fibre hand-off", dc:"", term:12, mbps:100,
     items:[{d:"Dedicated internet capacity, 100 Mbps (Starter tier)", q:100, u:"Mbps", p:190, t:"m"}, {d:"Port activation", q:1, u:"once", p:10000, t:"o"}],
     notes:"Prices are indicative until site feasibility and routes are confirmed.\nRecurring charges are billed monthly in advance.\nNothing is due to request this quote; activation is invoiced on confirmation.",
-    by:"Your Name", byRole:"Sales, Endwave NextGen Worldwide", pay:""}; },
+    by:"Your Name", byRole:"Sales, Endwave", pay:""}; },
   fields:[{sec:"Quote"}, {k:"no", label:"Quote number", half:1}, {k:"date", type:"date", label:"Date", half:1}, {k:"valid", type:"number", label:"Valid for (days)", half:1}, {k:"term", type:"number", label:"Contract term (months)", half:1},
     {sec:"Client"}, {k:"company", label:"Company"}, {k:"contact", label:"Contact person"}, {k:"cemail", label:"Email", half:1}, {k:"cphone", label:"Phone", half:1},
     {sec:"Site & pricing"}, {k:"site", label:"Site / hand-off location"},
@@ -1339,7 +1351,7 @@ function sigHTML(d, logo){
     '<td style="padding:0 0 0 18px;vertical-align:middle">' +
       '<div style="font-size:16px;font-weight:bold;color:#0d1b3a">' + esc(d.name) + '</div>' +
       '<div style="font-size:13px;font-weight:bold;color:#ff6a00;padding-bottom:2px">' + esc(d.role) + '</div>' +
-      '<div style="font-size:12px;color:#5b6885;padding-bottom:6px">Endwave NextGen Worldwide &middot; ' + esc(o[0]) + '</div>' +
+      '<div style="font-size:12px;color:#5b6885;padding-bottom:6px">Endwave &middot; ' + esc(o[0]) + '</div>' +
       '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">' +
         (d.phone ? row("T", '<a href="tel:' + esc(tel) + '" ' + a + '>' + esc(d.phone) + '</a>' + (d.wa ? ' &nbsp;<a href="https://wa.me/' + esc(wa) + '" style="color:#1f9d55;text-decoration:none;font-weight:bold">WhatsApp</a>' : "")) : "") +
         (d.email ? row("E", '<a href="mailto:' + esc(d.email) + '" ' + a + '>' + esc(d.email) + '</a>') : "") +
