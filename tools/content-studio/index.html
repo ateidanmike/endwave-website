@@ -537,7 +537,8 @@ function cta(t, icon){ return t ? '<div class="k-cta">' + ic(icon || "wa") + '<s
 
 var COUNTRY = {ke:"Kenya", ug:"Uganda", tz:"Tanzania"};
 var WA = "+254 792 000 088";
-var CONTACT = "📩 kenya@endwaveafrica.com | uganda@endwaveafrica.com | tz@endwaveafrica.com\n📱 WhatsApp: " + WA;
+var UG1 = "+256 700 617 624", UG2 = "+256 768 850 050", UGPH = UG1 + " / " + UG2;
+var CONTACT = "📩 kenya@endwaveafrica.com | uganda@endwaveafrica.com | tz@endwaveafrica.com\n📱 Kenya (WhatsApp): " + WA + "\n📱 Uganda: " + UGPH;
 
 /* ---------------- FORMATS ---------------- */
 var FMT = {
@@ -596,6 +597,7 @@ var FOOTER = [
   {k:"ug", label:"Uganda email", html:MAIL + "uganda@endwaveafrica.com"},
   {k:"tz", label:"Tanzania email", html:MAIL + "tz@endwaveafrica.com"},
   {k:"wa", label:"WhatsApp", html:ic("phone") + WA + " <small>WhatsApp</small>"},
+  {k:"ugph", label:"Uganda phones", html:ic("phone") + UG1 + " · " + UG2 + " <small>Uganda</small>"},
   {k:"asn", label:"ASN & countries", cls:"dim", html:ic("globe") + "<b>AS329846</b> Kenya &middot; Uganda &middot; Tanzania"},
   {k:"web", label:"Website", html:ic("ext") + "<b>endwaveafrica.com</b>"}
 ];
@@ -635,7 +637,8 @@ T.pricing = {name:"Capacity pricing (rate card)", wide:true, group:"Every week",
     exMbps:100, exOn:true, actOn:true, tzOn:true, note:"Per Mbps per month, excl. VAT. Indicative until site feasibility is confirmed.", cta:"Get a quote: WhatsApp " + WA,
     tags:"#Endwave #InternetCapacity #Bandwidth #ISP #Kenya #Uganda"}; },
   fields:[{sec:"Rate card"}, {k:"countries", type:"select", label:"Show prices for", opts:[["both","Kenya & Uganda"],["ke","Kenya only"],["ug","Uganda only"]],
-      on:function(d){ d.tags = d.countries === "both" ? "#Endwave #InternetCapacity #Bandwidth #ISP #Kenya #Uganda" : "#Endwave #InternetCapacity #Bandwidth #ISP #" + COUNTRY[d.countries]; }},
+      on:function(d){ if (d.countries === "ug" && /\+254 792/.test(d.cta)) d.cta = "Get a quote: " + UGPH; else if (d.countries !== "ug" && d.cta.indexOf(UG1) >= 0) d.cta = "Get a quote: WhatsApp " + WA;
+      d.tags = d.countries === "both" ? "#Endwave #InternetCapacity #Bandwidth #ISP #Kenya #Uganda" : "#Endwave #InternetCapacity #Bandwidth #ISP #" + COUNTRY[d.countries]; }},
     {k:"hl", type:"select", label:"Highlight a tier", half:1, opts:[["","None"],["0","Starter"],["1","Growth"],["2","Pro"],["3","Carrier"]]},
     {k:"hlLabel", label:"Highlight label", half:1, ph:"e.g. Best for WISPs", show:"hl"},
     {k:"exOn", type:"check", label:"Show an example monthly price"}, {k:"exMbps", type:"number", label:"Example link size (Mbps)", show:"exOn"},
@@ -674,11 +677,11 @@ var PF_PRESETS = {
   endwave_ug:{n:"Endwave rates (Uganda)", col2:"Price (UGX per Mbps)", acc:"#ff6a00",
     tiers:[["Starter","50 – 199 Mbps","12,600"],["Growth","200 – 500 Mbps","11,500"],["Pro","501 – 999 Mbps","11,500"],["Carrier","1 Gbps +","9,600"]],
     hl:"Volume-based pricing: the more you buy, the less you pay.\nMulti-carrier upstream with BGP failover on AS329846.\nReliable bandwidth with 99.9% uptime.\nOne-time port activation charge of UGX 450,000.",
-    bar:"For enquiries, Call/WhatsApp: " + WA},
+    bar:"For enquiries, Call: " + UGPH},
   endwave_ug_blended:{n:"Endwave Uganda blended (USD)", title:"Uganda Blended Internet Pricing", col1:"Capacity", col2:"Price (USD per Mbps)", acc:"#ff6a00",
     tiers:[["0 – 100 Mbps","","$5.00"],["100 – 500 Mbps","","$4.80"],["0.5 – 1 Gbps","","$4.50"],["2 – 5 Gbps","","$4.00"],["10 Gbps","","$3.00"]],
     hl:"Blended bandwidth across multiple upstream carriers.\nVolume-based pricing: the more you buy, the less you pay.\nAll prices in US dollars per Mbps.\nUganda enquiries: uganda@endwaveafrica.com",
-    bar:"For enquiries, Call/WhatsApp: +254 792 000 088", tags:"#Endwave #Uganda #Kampala #WholesaleInternet #InternetCapacity #ISP"},
+    bar:"For enquiries, Call: " + UGPH, tags:"#Endwave #Uganda #Kampala #WholesaleInternet #InternetCapacity #ISP"},
   vituit:{n:"VituIT (from your flyer)", col2:"Price (KES per Mbps)", acc:"#ee1c2e",
     tiers:[["Starter ISP","50 – 149 Mbps","200"],["Growth Plan","150 – 299 Mbps","185"],["Pro ISP","300 – 599 Mbps","175"],["Premium","600 – 999 Mbps","170"],["Enterprise","1 Gbps +","160"]],
     hl:"Volume-based pricing – the more you buy, the less you pay.\nReliable bandwidth with 99.9% uptime.\nOn any ATC tower countrywide.\nOne-time port activation charge of Ksh. 10,000/-",
@@ -925,7 +928,8 @@ T.coverage = {name:"Coverage / expansion", group:"When something happens", nameK
     dc:"", lead:"Endwave capacity now reaches operators and businesses in Kisumu and the surrounding region.", items:"Dedicated capacity from 50 Mbps\nFibre, Starlink or point-to-point delivery\nLocal support from our Kenya team", cta:"Get connected: WhatsApp " + WA,
     tags:"#Endwave #NowLive #Connectivity #Kenya"}; },
   fields:[{sec:"Location"}, {k:"country", type:"select", label:"Country", opts:[["ke","Kenya"],["ug","Uganda"],["tz","Tanzania"]], half:1,
-      on:function(d){ var o = COUNTRY[d._pc || "ke"], n = COUNTRY[d.country]; if (o !== n) { d.lead = swapWord(d.lead, o, n); d.items = swapWord(d.items, o, n); d.tags = swapWord(d.tags, "#" + o, "#" + n); } d._pc = d.country; }},
+      on:function(d){ if (d.country === "ug" && /\+254 792/.test(d.cta)) d.cta = "Get connected: " + UGPH; else if (d.country !== "ug" && d.cta.indexOf(UG1) >= 0) d.cta = "Get connected: WhatsApp " + WA;
+        var o = COUNTRY[d._pc || "ke"], n = COUNTRY[d.country]; if (o !== n) { d.lead = swapWord(d.lead, o, n); d.items = swapWord(d.items, o, n); d.tags = swapWord(d.tags, "#" + o, "#" + n); } d._pc = d.country; }},
     {k:"place", label:"Town / city / site", half:1, on:function(d){ if (d._pp && d.place) { d.lead = swapWord(d.lead, d._pp, d.place); if (d.t2 === d._pp) d.t2 = d.place; } else d.t2 = d.place; d._pp = d.place; }}, {k:"dc", type:"select", label:"Data centre (optional)", opts:DCS},
     {k:"lead", type:"textarea", label:"Announcement"}, {k:"items", type:"textarea", label:"What's available (one per line)"}, {k:"cta", label:"Call to action"}].concat(HEAD),
   header:head,
@@ -1022,7 +1026,7 @@ T.signature = {name:"Email signature", group:"Beyond social posts", kind:"signat
   defaults:function(){ return {name:"Full Name", role:"Job Title", office:"ke", phone:WA, email:"name@endwaveafrica.com", wa:true,
     web:"www.endwaveafrica.com", linkedin:"", logoUrl:"https://ateidanmike.github.io/endwave-website/assets/endwave-logo.png", tagline:"Capacity · Voice · Call centres · SMS · Billing · E-commerce · Hosting · Domains", disclaimer:""}; },
   fields:[{sec:"Person"}, {k:"name", label:"Full name"}, {k:"role", label:"Job title"},
-    {k:"office", type:"select", label:"Office", opts:[["ke","Kenya"],["ug","Uganda"],["tz","Tanzania"]], half:1}, {k:"phone", label:"Phone", half:1},
+    {k:"office", type:"select", label:"Office", opts:[["ke","Kenya"],["ug","Uganda"],["tz","Tanzania"]], half:1, on:function(d){ if (d.office === "ug") { if (d.phone === WA) d.phone = UG1; d.wa = false; } else if (d.phone === UG1) { d.phone = WA; d.wa = true; } }}, {k:"phone", label:"Phone", half:1},
     {k:"wa", type:"check", label:"Phone is on WhatsApp"}, {k:"email", label:"Email"},
     {sec:"Company"}, {k:"web", label:"Website", half:1}, {k:"linkedin", label:"LinkedIn URL (optional)", half:1}, {k:"tagline", label:"Services line"},
     {k:"logoUrl", label:"Logo image link", hint:"Email apps need a public image link. This points to the logo on the Endwave site on GitHub Pages; change it if the logo moves."},
@@ -1408,7 +1412,7 @@ function renderQuote(){
         '<div><span>Contract value (' + esc(d.term) + ' mo)</span><span>' + f(c.tcv + c.ot) + '</span></div></div></div>' +
       '<div class="sign"><div><b>' + esc(d.by) + '</b>' + esc(d.byRole) + '</div><div><b>Accepted by (name, signature, date)</b>' + esc(d.company) + '</div></div>' +
     '</div>' +
-    '<div class="qf"><span>kenya@endwaveafrica.com</span><span>uganda@endwaveafrica.com</span><span>tz@endwaveafrica.com</span><span>WhatsApp ' + WA + '</span><span><b>AS329846</b> Kenya · Uganda · Tanzania</span></div>';
+    '<div class="qf"><span>kenya@endwaveafrica.com</span><span>uganda@endwaveafrica.com</span><span>tz@endwaveafrica.com</span>' + (d.country === "ug" ? '<span>Uganda ' + UGPH + '</span>' : '<span>WhatsApp ' + WA + '</span>') + '<span><b>AS329846</b> Kenya · Uganda · Tanzania</span></div>';
 }
 
 /* ===================================================================

@@ -118,6 +118,8 @@ FOOTER = f"""<footer><div class="wrap">
       <li><a href="mailto:uganda@endwaveafrica.com">uganda@endwaveafrica.com</a></li>
       <li><a href="mailto:tz@endwaveafrica.com">tz@endwaveafrica.com</a></li>
       <li><a href="tel:+254792000088">+254 792 000 088</a></li>
+      <li><a href="tel:+256700617624">+256 700 617 624</a></li>
+      <li><a href="tel:+256768850050">+256 768 850 050</a></li>
       <li><a href="contact.html">Contact page</a></li></ul></div>
   </div>
   <div class="f-big" aria-hidden="true">ENDWAVE</div>
@@ -141,7 +143,7 @@ ORG = {
      "areaServed": [{"@type": "Country", "name": n} for n in ("Kenya", "Uganda", "Tanzania")],
      "contactPoint": [
        {"@type": "ContactPoint", "contactType": "sales", "email": "kenya@endwaveafrica.com", "telephone": "+254792000088", "areaServed": "KE", "availableLanguage": ["English", "Swahili"]},
-       {"@type": "ContactPoint", "contactType": "sales", "email": "uganda@endwaveafrica.com", "areaServed": "UG", "availableLanguage": "English"},
+       {"@type": "ContactPoint", "contactType": "sales", "email": "uganda@endwaveafrica.com", "telephone": "+256700617624", "areaServed": "UG", "availableLanguage": "English"},
        {"@type": "ContactPoint", "contactType": "sales", "email": "tz@endwaveafrica.com", "areaServed": "TZ", "availableLanguage": ["English", "Swahili"]}],
      "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
        ("Wholesale internet capacity", "VoIP, MMS & voice", "Call centres", "Bulk SMS", "ISP billing system", "Integrated e-commerce")]},
