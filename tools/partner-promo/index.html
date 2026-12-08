@@ -676,9 +676,9 @@ var PF_PRESETS = {
     tiers:[["Starter","50 – 199 Mbps","12,600"],["Growth","200 – 500 Mbps","11,500"],["Pro","501 – 999 Mbps","11,500"],["Carrier","1 Gbps +","9,600"]],
     hl:"Volume-based pricing: the more you buy, the less you pay.\nMulti-carrier upstream with BGP failover on AS329846.\nReliable bandwidth with 99.9% uptime.\nOne-time port activation charge of UGX 450,000.",
     bar:"For enquiries, Call/WhatsApp: " + WA},
-  endwave_ug_blended:{n:"Endwave Uganda blended (USD + KSh)", title:"Uganda Blended Internet Pricing", col1:"Capacity", col2:"USD per Mbps", col3:"KSh per Mbps", acc:"#ff6a00",
-    tiers:[["0 – 100 Mbps","","5","650"],["100 – 500 Mbps","","4.8","624"],["0.5 – 1 Gbps","","4.5","585"],["2 – 5 Gbps","","4","520"],["10 Gbps","","3","390"]],
-    hl:"Blended bandwidth across multiple upstream carriers.\nVolume-based pricing: the more you buy, the less you pay.\nKSh prices at KSh 130 to the US dollar.\nUganda enquiries: uganda@endwaveafrica.com",
+  endwave_ug_blended:{n:"Endwave Uganda blended (USD)", title:"Uganda Blended Internet Pricing", col1:"Capacity", col2:"Price (USD per Mbps)", acc:"#ff6a00",
+    tiers:[["0 – 100 Mbps","","$5.00"],["100 – 500 Mbps","","$4.80"],["0.5 – 1 Gbps","","$4.50"],["2 – 5 Gbps","","$4.00"],["10 Gbps","","$3.00"]],
+    hl:"Blended bandwidth across multiple upstream carriers.\nVolume-based pricing: the more you buy, the less you pay.\nAll prices in US dollars per Mbps.\nUganda enquiries: uganda@endwaveafrica.com",
     bar:"For enquiries, Call/WhatsApp: +254 792 000 088", tags:"#Endwave #Uganda #Kampala #WholesaleInternet #InternetCapacity #ISP"},
   vituit:{n:"VituIT (from your flyer)", col2:"Price (KES per Mbps)", acc:"#ee1c2e",
     tiers:[["Starter ISP","50 – 149 Mbps","200"],["Growth Plan","150 – 299 Mbps","185"],["Pro ISP","300 – 599 Mbps","175"],["Premium","600 – 999 Mbps","170"],["Enterprise","1 Gbps +","160"]],
@@ -714,7 +714,7 @@ T.pricetable = {name:"Pricing table flyer", group:"Every week", own:true, nameKe
       (d.bar ? '<div class="pf-bar">' + esc(d.bar) + '</div>' : "") + '</div>'; },
   caption:function(d){
     var c3 = !!String(d.col3 || "").trim();
-    var tiers = (d.tiers || []).map(function(t){ return "• " + t.n + (t.r ? " (" + t.r + ")" : "") + ": " + t.p + " " + d.col2 + (c3 && t.p2 ? " | " + t.p2 + " " + d.col3 : ""); }).join("\n");
+    var tiers = (c3 ? d.col2 + " | " + d.col3 : d.col2) + ":\n" + (d.tiers || []).map(function(t){ return "• " + t.n + (t.r ? " (" + t.r + ")" : "") + ": " + t.p + (c3 && t.p2 ? " | " + t.p2 : ""); }).join("\n");
     var low = (d.tiers || []).length ? d.tiers[d.tiers.length - 1] : null;
     return {x:"📶 " + d.title + (low ? ": from " + low.p + " per Mbps (" + low.r + ")" : "") + ". " + d.bar,
       long:"📶 " + d.title + "\n\n" + tiers + (lines(d.hl).length ? "\n\n" + lines(d.hl).map(function(x){ return "✅ " + x; }).join("\n") : "") + "\n\n📞 " + d.bar}; },
