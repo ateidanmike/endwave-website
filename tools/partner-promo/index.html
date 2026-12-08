@@ -236,9 +236,11 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 #post .pf-logos i{width:.12em;align-self:stretch;background:var(--pn);margin:.3em 0;border-radius:.1em}
 #post .pf-title{background:var(--pn);color:#fff;text-align:center;font-weight:800;text-transform:uppercase;font-size:1.32em;letter-spacing:-.01em;padding:.42em .5em;white-space:nowrap}
 #post .pf-table{display:grid;grid-template-columns:1fr 1fr;gap:.32em .32em}
+#post .pf-table.c3{grid-template-columns:1.25fr 1fr 1fr}
+#post .pf-table.c3 .pf-h{font-size:.85em}
 #post .pf-h{background:var(--pn);color:#fff;text-align:center;font-weight:800;font-size:.95em;padding:.5em .4em;white-space:nowrap}
 #post .pf-l{background:var(--pn);color:#fff;padding:.42em .85em;display:flex;flex-direction:column;justify-content:center}
-#post .pf-l b{font-size:1.12em;font-weight:800;line-height:1.12}
+#post .pf-l b{font-size:1.12em;font-weight:800;line-height:1.12;white-space:nowrap}
 #post .pf-l span{font-size:.8em;font-weight:500;opacity:.95}
 #post .pf-r{border:.12em solid var(--pn);background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6em;font-weight:800;color:var(--pn);letter-spacing:-.01em}
 #post .pf-hl{margin-top:.2em;padding:0 .3em}
@@ -674,15 +676,20 @@ var PF_PRESETS = {
     tiers:[["Starter","50 – 199 Mbps","12,600"],["Growth","200 – 500 Mbps","11,500"],["Pro","501 – 999 Mbps","11,500"],["Carrier","1 Gbps +","9,600"]],
     hl:"Volume-based pricing: the more you buy, the less you pay.\nMulti-carrier upstream with BGP failover on AS329846.\nReliable bandwidth with 99.9% uptime.\nOne-time port activation charge of UGX 450,000.",
     bar:"For enquiries, Call/WhatsApp: " + WA},
+  endwave_ug_blended:{n:"Endwave Uganda blended (USD + KSh)", title:"Uganda Blended Internet Pricing", col1:"Capacity", col2:"USD per Mbps", col3:"KSh per Mbps", acc:"#ff6a00",
+    tiers:[["0 – 100 Mbps","","5","650"],["100 – 500 Mbps","","4.8","624"],["0.5 – 1 Gbps","","4.5","585"],["2 – 5 Gbps","","4","520"],["10 Gbps","","3","390"]],
+    hl:"Blended bandwidth across multiple upstream carriers.\nVolume-based pricing: the more you buy, the less you pay.\nKSh prices at KSh 130 to the US dollar.\nUganda enquiries: uganda@endwaveafrica.com",
+    bar:"For enquiries, Call/WhatsApp: +254 792 000 088", tags:"#Endwave #Uganda #Kampala #WholesaleInternet #InternetCapacity #ISP"},
   vituit:{n:"VituIT (from your flyer)", col2:"Price (KES per Mbps)", acc:"#ee1c2e",
     tiers:[["Starter ISP","50 – 149 Mbps","200"],["Growth Plan","150 – 299 Mbps","185"],["Pro ISP","300 – 599 Mbps","175"],["Premium","600 – 999 Mbps","170"],["Enterprise","1 Gbps +","160"]],
     hl:"Volume-based pricing – the more you buy, the less you pay.\nReliable bandwidth with 99.9% uptime.\nOn any ATC tower countrywide.\nOne-time port activation charge of Ksh. 10,000/-",
     bar:"For Enquiries, Call/WhatsApp: 0714 45 45 45"}
 };
-function pfApply(d, k){ var p = PF_PRESETS[k]; if (!p) return; d.col2 = p.col2; d.acc = p.acc; d.hl = p.hl; d.bar = p.bar;
-  d.tiers = p.tiers.map(function(t){ return {n:t[0], r:t[1], p:t[2]}; }); }
+function pfApply(d, k){ var p = PF_PRESETS[k]; if (!p) return; d.col2 = p.col2; d.col3 = p.col3 || ""; d.acc = p.acc; d.hl = p.hl; d.bar = p.bar;
+  if (p.tags) d.tags = p.tags; d.title = p.title || "Wholesale Internet Pricing"; d.col1 = p.col1 || "Package"; d._c3 = !!p.col3;
+  d.tiers = p.tiers.map(function(t){ return {n:t[0], r:t[1], p:t[2], p2:t[3] || ""}; }); }
 T.pricetable = {name:"Pricing table flyer", group:"Every week", own:true, nameKey:"title", formats:["portrait","square","story"],
-  defaults:function(){ var d = {preset:"endwave_ke", style:"red", logo1:"", logo2:"", logoSize:100, title:"Wholesale Internet Pricing", col1:"Package", col2:"",
+  defaults:function(){ var d = {preset:"endwave_ke", style:"red", logo1:"", logo2:"", logoSize:100, title:"Wholesale Internet Pricing", col1:"Package", col2:"", col3:"",
     hlTitle:"Highlights", hl:"", bar:"", acc:"#ff6a00", tags:"#Endwave #WholesaleInternet #InternetCapacity #ISP #Kenya"}; pfApply(d, "endwave_ke"); return d; },
   fields:[{sec:"Preset"}, {k:"preset", type:"select", label:"Start from", opts:Object.keys(PF_PRESETS).map(function(k){ return [k, PF_PRESETS[k].n]; }),
       hint:"Fills in the tiers, highlights and enquiry line. Logos stay as they are.", on:function(d){ pfApply(d, d.preset); }},
@@ -690,25 +697,27 @@ T.pricetable = {name:"Pricing table flyer", group:"Every week", own:true, nameKe
     {k:"acc", type:"color", label:"Accent colour", half:1},
     {sec:"Logos"}, {k:"logo1", type:"image", label:"Main logo (empty = Endwave)"}, {k:"logo2", type:"image", label:"Second logo (co-brand, optional)"},
     {k:"logoSize", type:"range", label:"Logo size", min:60, max:140},
-    {sec:"Table"}, {k:"title", label:"Title bar"}, {k:"col1", label:"Left column heading", half:1}, {k:"col2", label:"Right column heading", half:1},
+    {sec:"Table"}, {k:"title", label:"Title bar"}, {k:"col1", label:"Left column heading", half:1}, {k:"col2", label:"Price column heading", half:1}, {k:"col3", on:function(d){ var has = !!String(d.col3 || "").trim(); if (has !== !!d._c3) { d._c3 = has; setTimeout(buildForm, 0); } }, label:"Second price column (optional)", hint:"e.g. KSh per Mbps. Leave empty for a two-column table."},
     {k:"tiers", type:"tiers"},
     {sec:"Highlights & enquiries"}, {k:"hlTitle", label:"Highlights heading"}, {k:"hl", type:"textarea", label:"Highlights (one per line)"}, {k:"bar", label:"Enquiry bar"}],
   header:function(){ return {eb:null, t1:"", t2:""}; },
   body:function(d){
     var l1 = d.logo1 || IMG.logoStack, ls = (+d.logoSize || 100) / 100;
     var logos = '<div class="pf-logos" style="--ls:' + ls + '"><img src="' + l1 + '" alt="">' + (d.logo2 ? '<i></i><img src="' + d.logo2 + '" alt="">' : "") + '</div>';
-    var rows = (d.tiers || []).map(function(t){ return '<div class="pf-l"><b>' + esc(t.n) + '</b><span>' + esc(t.r) + '</span></div><div class="pf-r">' + esc(t.p) + '</div>'; }).join("");
+    var c3 = !!String(d.col3 || "").trim();
+    var rows = (d.tiers || []).map(function(t){ return '<div class="pf-l"><b>' + esc(t.n) + '</b>' + (t.r ? '<span>' + esc(t.r) + '</span>' : "") + '</div><div class="pf-r">' + esc(t.p) + '</div>' + (c3 ? '<div class="pf-r">' + esc(t.p2 || "") + '</div>' : ""); }).join("");
     var hl = lines(d.hl);
     return '<div class="pf pf-' + esc(d.style) + '" style="--pa:' + esc(d.acc || "#ee1c2e") + '">' + logos +
       '<div class="pf-title">' + esc(d.title) + '</div>' +
-      '<div class="pf-table"><div class="pf-h">' + esc(d.col1) + '</div><div class="pf-h">' + esc(d.col2) + '</div>' + rows + '</div>' +
+      '<div class="pf-table' + (c3 ? ' c3' : '') + '"><div class="pf-h">' + esc(d.col1) + '</div><div class="pf-h">' + esc(d.col2) + '</div>' + (c3 ? '<div class="pf-h">' + esc(d.col3) + '</div>' : "") + rows + '</div>' +
       (hl.length ? '<div class="pf-hl"><h3><i></i><span>' + esc(d.hlTitle) + '</span><i></i></h3><ul>' + hl.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' : "") +
       (d.bar ? '<div class="pf-bar">' + esc(d.bar) + '</div>' : "") + '</div>'; },
   caption:function(d){
-    var tiers = (d.tiers || []).map(function(t){ return "• " + t.n + " (" + t.r + "): " + t.p; }).join("\n");
+    var c3 = !!String(d.col3 || "").trim();
+    var tiers = (d.tiers || []).map(function(t){ return "• " + t.n + (t.r ? " (" + t.r + ")" : "") + ": " + t.p + " " + d.col2 + (c3 && t.p2 ? " | " + t.p2 + " " + d.col3 : ""); }).join("\n");
     var low = (d.tiers || []).length ? d.tiers[d.tiers.length - 1] : null;
     return {x:"📶 " + d.title + (low ? ": from " + low.p + " per Mbps (" + low.r + ")" : "") + ". " + d.bar,
-      long:"📶 " + d.title + "\n\n" + d.col2 + ":\n" + tiers + (lines(d.hl).length ? "\n\n" + lines(d.hl).map(function(x){ return "✅ " + x; }).join("\n") : "") + "\n\n📞 " + d.bar}; },
+      long:"📶 " + d.title + "\n\n" + tiers + (lines(d.hl).length ? "\n\n" + lines(d.hl).map(function(x){ return "✅ " + x; }).join("\n") : "") + "\n\n📞 " + d.bar}; },
   noContact:true
 };
 
@@ -1226,7 +1235,8 @@ function tiersField(){
       r.appendChild(inp("text", it.n, "Package", function(v){ it.n = v; update(); }));
       r.appendChild(inp("text", it.r, "Range", function(v){ it.r = v; update(); }));
       r.appendChild(inp("text", it.p, "Price", function(v){ it.p = v; update(); }));
-      box.appendChild(r); }
+      box.appendChild(r);
+      if (String(D().col3 || "").trim()) { var p2 = inp("text", it.p2, "Second price (" + D().col3 + ")", function(v){ it.p2 = v; update(); }); box.appendChild(p2); } }
   }, function(){ if (D().tiers.length >= 8) { toast("Up to 8 tiers"); return; } D().tiers.push({n:"New tier", r:"", p:""}); }, "+ Add tier");
 }
 function rpTablesField(){
