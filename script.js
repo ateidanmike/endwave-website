@@ -126,20 +126,29 @@ if ($('#dcs')) {
 
 /* ---------- pricing calculator ---------- */
 if ($('#slider')) {
-  const bands = [['Starter', 50, 199, '50 – 199 Mbps', 100], ['Growth', 200, 500, '200 – 500 Mbps', 300], ['Pro', 501, 999, '501 – 999 Mbps', 700], ['Carrier', 1000, 100000, '1 Gbps and above', 2000]];
+  /* Each country has its own tiers: [name, from Mbps, to Mbps, label, example Mbps, rate per Mbps per month]. */
+  const KE_BANDS = [['Starter', 50, 199, '50 – 199 Mbps', 100, 190], ['Growth', 200, 500, '200 – 500 Mbps', 300, 180], ['Pro', 501, 999, '501 – 999 Mbps', 700, 170], ['Carrier', 1000, 100000, '1 Gbps and above', 2000, 160]];
+  const UG_BANDS = [['Starter', 50, 100, 'Up to 100 Mbps', 100, 5], ['Growth', 101, 500, '101 – 500 Mbps', 300, 4.8], ['Pro', 501, 1999, '0.5 – 1.99 Gbps', 1000, 4.5], ['Carrier', 2000, 9999, '2 – 9.99 Gbps', 5000, 4], ['Backbone', 10000, 100000, '10 Gbps +', 10000, 3]];
   const cur = {
-    Kenya: { code: 'KES', rates: [190, 180, 170, 160], activation: 10000 },
-    Uganda: { code: 'UGX', rates: [12600, 11500, 11500, 9600], activation: 450000 },
-    Tanzania: { code: 'TZS', soon: true }
+    Kenya: { code: 'KES', bands: KE_BANDS, activation: 10000, actCode: 'KES' },
+    Uganda: { code: 'USD', bands: UG_BANDS, dec: 2, activation: 450000, actCode: 'UGX', alt: 'UGX' },
+    Tanzania: { code: 'TZS', bands: KE_BANDS, soon: true }
+  };
+  const money = (c, v) => c.dec ? v.toLocaleString('en-US', { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec }) : fmt(v);
+  let bands = KE_BANDS, drawn = null;
+  const drawBands = list => {
+    if (drawn === list) return; drawn = list; bands = list;
+    $('#bands').style.setProperty('--cols', list.length);
+    $('#bands').innerHTML = list.map((b, i) => `<div class="band" data-i="${i}" role="button" tabindex="0"><h6>${b[0]}</h6><small>${b[3]}</small><b><span class="bc">KES</span> <span class="br">${b[5]}</span> <em>/Mbps</em></b></div>`).join('');
   };
   const stops = [50, 100, 200, 500, 1000, 10000, 100000];
   let mbps = 100, country = 'Kenya';
   const toSlider = v => { for (let i = 0; i < 6; i++) { if (v <= stops[i + 1]) { const a = Math.log(stops[i]), b = Math.log(stops[i + 1]); return (i + (Math.log(v) - a) / (b - a)) * 100; } } return 600; };
   const fromSlider = s => { const i = Math.min(5, Math.floor(s / 100)), t = s / 100 - i; const v = Math.exp(Math.log(stops[i]) + t * (Math.log(stops[i + 1]) - Math.log(stops[i]))); return v < 1000 ? Math.max(50, Math.round(v / 10) * 10) : v < 10000 ? Math.round(v / 100) * 100 : Math.round(v / 1000) * 1000; };
   const label = v => v >= 1000 ? (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' Gbps' : v + ' Mbps';
-  $('#bands').innerHTML = bands.map((b, i) => `<div class="band" data-i="${i}" role="button" tabindex="0"><h6>${b[0]}</h6><small>${b[3]}</small><b><span class="bc">KES</span> <span class="br">${cur.Kenya.rates[i]}</span> <em>/Mbps</em></b></div>`).join('');
   const render = fromInput => {
     mbps = Math.max(50, Math.min(100000, mbps));
+    drawBands(cur[country].bands);
     const bi = bands.findIndex(b => mbps <= b[2]), i = bi < 0 ? bands.length - 1 : bi, b = bands[i], c = cur[country];
     $('#sideTitle').textContent = `${label(mbps)} · ${country}`;
     const s0 = toSlider(mbps), sl0 = $('#slider'); if (!fromInput) sl0.value = s0; sl0.style.setProperty('--p', s0 / 6 + '%');
@@ -148,6 +157,7 @@ if ($('#slider')) {
     if (c.soon) {
       $('#cur').textContent = ''; $('#total').textContent = 'Coming soon';
       if ($('#actFee')) $('#actFee').textContent = 'KES 10,000 · UGX 450,000';
+      $('#bands').style.setProperty('--cols', 4);
       $$('.band').forEach((el, j) => { $('.bc', el).textContent = ''; $('.br', el).textContent = 'Soon'; el.classList.toggle('on', j === i); });
       $('#note').innerHTML = `<b>${country} pricing is coming soon.</b> Register your interest and we'll send rates for your site as soon as they're published.`;
       $('#reqCap').innerHTML = 'Register interest <svg class="i"><use href="#i-arrow"/></svg>';
@@ -155,12 +165,12 @@ if ($('#slider')) {
       return;
     }
     $('#reqCap').innerHTML = 'Request this capacity <svg class="i"><use href="#i-arrow"/></svg>';
-    const rate = c.rates[i];
+    const rate = b[5];
     $('#cur').textContent = c.code;
-    if ($('#actFee')) $('#actFee').textContent = `${c.code} ${fmt(c.activation)}`;
-    $$('.band').forEach((el, j) => { $('.bc', el).textContent = c.code; $('.br', el).textContent = fmt(c.rates[j]); el.classList.toggle('on', j === i); });
+    if ($('#actFee')) $('#actFee').textContent = `${c.actCode} ${fmt(c.activation)}`;
+    $$('.band').forEach((el, j) => { $('.bc', el).textContent = c.code; $('.br', el).textContent = money(c, bands[j][5]); el.classList.toggle('on', j === i); });
     $('#total').textContent = fmt(mbps * rate);
-    $('#note').innerHTML = `<b>${c.code} ${fmt(rate)}</b> per Mbps per month · <b>${b[0]}</b> tier (${b[3]}) · plus <b>${c.code} ${fmt(c.activation)}</b> one-time port activation. Indicative until feasibility is confirmed${country !== 'Kenya' ? `; ${country} quotes can also be billed in USD` : ''}.`;
+    $('#note').innerHTML = `<b>${c.code} ${money(c, rate)}</b> per Mbps per month · <b>${b[0]}</b> tier (${b[3]}) · plus <b>${c.actCode} ${fmt(c.activation)}</b> one-time port activation. Indicative until feasibility is confirmed${c.alt ? `; ${country} quotes can also be billed in ${c.alt}` : ''}.`;
     $('#sideTitle').textContent = `${label(mbps)} · ${country}`;
     $('#reqCap').href = `contact.html?svc=capacity&mbps=${mbps}&country=${country}#request`;
     const s = toSlider(mbps), sl = $('#slider'); if (!fromInput) sl.value = s; sl.style.setProperty('--p', s / 6 + '%');
@@ -172,7 +182,8 @@ if ($('#slider')) {
   $('#unit').addEventListener('change', () => { $('#mbps').blur(); render(); });
   const step = d => { const inc = mbps < 1000 || (d < 0 && mbps <= 1000) ? 50 : mbps < 10000 ? 500 : 10000; mbps += d * inc; render(); };
   $('#plus').addEventListener('click', () => step(1)); $('#minus').addEventListener('click', () => step(-1));
-  $$('.band').forEach(el => { const go = () => { mbps = bands[+el.dataset.i][4]; render(); }; el.addEventListener('click', go); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
+  const pickBand = e => { const el = e.target.closest('.band'); if (!el) return; if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); } mbps = bands[+el.dataset.i][4]; render(); };
+  $('#bands').addEventListener('click', pickBand); $('#bands').addEventListener('keydown', pickBand);
   $$('#calcTabs button').forEach(b => b.addEventListener('click', () => { country = b.dataset.c; $$('#calcTabs button').forEach(x => x.classList.toggle('on', x === b)); render(); }));
   render();
 }
