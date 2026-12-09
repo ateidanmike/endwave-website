@@ -217,6 +217,7 @@ if (req) {
   const p = new URLSearchParams(location.search);
   if (p.get('svc')) { const c = $(`input[data-k="${p.get('svc')}"]`); if (c) c.checked = true; }
   if (p.get('mbps')) $('#fCap').value = p.get('mbps');
+  if (p.get('domain')) { const d = p.get('domain').toLowerCase().replace(/[^a-z0-9.,\- ]/g, '').slice(0, 300); if (d) $('#fMore').value = `Domain(s) I want to register: ${d}`; if (!$('#fSite').value) $('#fSite').value = 'Online (no physical site)'; }
   if (p.get('country') && mails[p.get('country')]) $('#fCountry').value = p.get('country');
   sync();
   if (p.get('svc') && !location.hash) setTimeout(() => $('#request').scrollIntoView({ behavior: 'smooth' }), 300);
@@ -257,6 +258,32 @@ if (demo) {
     $('#demoMsg').innerHTML = 'Your email app should open with the request filled in. If it doesn\'t, email <a class="link" href="mailto:kenya@endwaveafrica.com">kenya@endwaveafrica.com</a>.';
   });
   $$('input', demo).forEach(el => el.addEventListener('input', () => el.classList.remove('err')));
+}
+
+/* ---------- domain search ---------- */
+const ds = $('#dsForm');
+if (ds) {
+  const names = { '.co.ke': 'Kenya · businesses', '.ke': 'Kenya', '.or.ke': 'Kenya · organisations', '.co.ug': 'Uganda · businesses', '.ug': 'Uganda', '.co.tz': 'Tanzania · businesses', '.africa': 'Pan-African', '.com': 'Global', '.org': 'Global · organisations', '.net': 'Global · networks' };
+  const country = t => /\.ug$/.test(t) ? 'Uganda' : /\.tz$/.test(t) ? 'Tanzania' : 'Kenya';
+  const wa = list => `https://wa.me/254792000088?text=${encodeURIComponent(`Hi Endwave, I'd like to register ${list.join(', ')}. Please confirm availability and price.`)}`;
+  const form = list => `contact.html?svc=domains&country=${country(list[0].slice(list[0].indexOf('.')))}&domain=${encodeURIComponent(list.join(', '))}#request`;
+  const clean = v => v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+  $('#dsName').addEventListener('input', () => { $('.ds-bar').classList.remove('err'); $('#dsErr').textContent = ''; });
+  ds.addEventListener('submit', e => {
+    e.preventDefault();
+    let v = clean($('#dsName').value), tlds = $$('#dsTlds input:checked').map(c => c.value);
+    const known = Object.keys(names).sort((a, b) => b.length - a.length).find(t => v.endsWith(t) && v.length > t.length);
+    if (known) { v = v.slice(0, -known.length); if (!tlds.includes(known)) tlds.unshift(known); }
+    const err = m => { $('.ds-bar').classList.add('err'); $('#dsErr').textContent = m; $('#dsRes').innerHTML = ''; };
+    if (!v) return err('Type the name you want, e.g. yourbusiness');
+    if (!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(v)) return err('Use letters, numbers and hyphens only, with no spaces or dots, and don\'t start or end with a hyphen.');
+    if (!tlds.length) return err('Pick at least one extension.');
+    const list = tlds.map(t => v + t);
+    $('#dsRes').innerHTML = list.map((d, i) => `<div class="ds-row" style="animation-delay:${i * 50}ms"><div><b>${v}<em>${tlds[i]}</em></b><small>${names[tlds[i]] || ''}</small></div><div class="ds-acts"><a class="btn btn-p btn-sm" href="${form([d])}">Request</a><a class="btn btn-o btn-sm" href="${wa([d])}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join('')
+      + (list.length > 1 ? `<div class="ds-all"><a class="btn btn-p" href="${form(list)}">Request all ${list.length} domains</a><a class="btn btn-o" href="${wa(list)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>` : '');
+  });
+  const q = new URLSearchParams(location.search).get('domain');
+  if (q) { $('#dsName').value = q; ds.requestSubmit ? ds.requestSubmit() : ds.dispatchEvent(new Event('submit')); }
 }
 
 watch();
