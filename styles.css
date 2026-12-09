@@ -448,6 +448,8 @@ footer ul a.ext::after{content:" ↗";font-size:12px;opacity:.7}
 .ci b{display:block;font-size:15px}
 .ci a,.ci span{display:block;font-size:14px;color:var(--blue)}
 .ci span{color:var(--muted)}
+.ci .addr{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:13.5px;line-height:1.45}
+.ci .addr svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--blue)}
 .cgrid{display:grid;grid-template-columns:1.35fr .65fr;gap:50px;align-items:start}
 .form{margin-top:34px}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}

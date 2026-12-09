@@ -117,7 +117,11 @@ FOOTER = f"""<footer><div class="wrap">
       <li><a href="mailto:kenya@endwaveafrica.com">kenya@endwaveafrica.com</a></li>
       <li><a href="mailto:uganda@endwaveafrica.com">uganda@endwaveafrica.com</a></li>
       <li><a href="mailto:tz@endwaveafrica.com">tz@endwaveafrica.com</a></li>
-      <li><a href="tel:+254792000088">+254 792 000 088</a></li>
+      <li><a href="tel:+254792000088">+254 792 000 088</a> · KE</li>
+      <li><a href="tel:+256700617624">+256 700 617 624</a> · UG</li>
+      <li><a href="tel:+256768850050">+256 768 850 050</a> · UG</li>
+      <li>Kenya: Masuntan Boma, Third Floor, T1, Ngong Town</li>
+      <li>Uganda: Opposite Namungona National Housing, Kampala</li>
       <li><a href="contact.html">Contact page</a></li></ul></div>
   </div>
   <div class="f-big" aria-hidden="true">ENDWAVE</div>
@@ -138,10 +142,12 @@ ORG = {
      "url": SITE + "/", "logo": SITE + "/assets/endwave-logo-stacked.png", "image": SITE + "/assets/og-image.png",
      "description": "Wholesale internet capacity, VoIP and voice, call centres, bulk SMS, billing systems and e-commerce across Kenya, Uganda and Tanzania.",
      "email": "kenya@endwaveafrica.com", "telephone": "+254792000088",
+     "address": [{"@type": "PostalAddress", "streetAddress": "Masuntan Boma, Third Floor, T1", "addressLocality": "Ngong", "addressCountry": "KE"},
+                 {"@type": "PostalAddress", "streetAddress": "Opposite Namungona National Housing", "addressLocality": "Kampala", "addressCountry": "UG"}],
      "areaServed": [{"@type": "Country", "name": n} for n in ("Kenya", "Uganda", "Tanzania")],
      "contactPoint": [
        {"@type": "ContactPoint", "contactType": "sales", "email": "kenya@endwaveafrica.com", "telephone": "+254792000088", "areaServed": "KE", "availableLanguage": ["English", "Swahili"]},
-       {"@type": "ContactPoint", "contactType": "sales", "email": "uganda@endwaveafrica.com", "areaServed": "UG", "availableLanguage": "English"},
+       {"@type": "ContactPoint", "contactType": "customer support", "email": "uganda@endwaveafrica.com", "telephone": ["+256700617624", "+256768850050"], "areaServed": "UG", "availableLanguage": "English"},
        {"@type": "ContactPoint", "contactType": "sales", "email": "tz@endwaveafrica.com", "areaServed": "TZ", "availableLanguage": ["English", "Swahili"]}],
      "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
        ("Wholesale internet capacity", "VoIP, MMS & voice", "Call centres", "Bulk SMS", "ISP billing system", "Integrated e-commerce")]},
