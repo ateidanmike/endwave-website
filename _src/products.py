@@ -221,11 +221,144 @@ PRODUCTS = {
     ("Can I manage stock myself?", "Yes. Add products, change prices and update stock from the dashboard at any time."),
     ("Can I sell in Uganda and Tanzania?", "Yes, with payment options and pricing set up for each market you sell in."),
   ],
-  related=["sms", "callcentre", "voice"],
+  related=["domains", "hosting", "sms"],
+),
+# ------------------------------------------------------------------ HOSTING
+"hosting": dict(
+  file="hosting.html", name="Web hosting", icon="server", color="#1D4F9C", svc="hosting",
+  title="Web Hosting — Endwave",
+  desc="Fast, secure web hosting for businesses in Kenya, Uganda and Tanzania: free SSL, business email, daily backups and a control panel, with local support from the Endwave team.",
+  eyebrow="Web hosting",
+  h1='Hosting that keeps your website <span class="grad-t">fast and online.</span>',
+  lead="Host your website, business email and online store with Endwave. Free SSL, daily backups and a simple control panel, with support from a team in Kenya, Uganda and Tanzania that picks up the phone.",
+  cta2=("Talk to sales", "https://wa.me/254792000088"),
+  chips=["Free SSL", "Business email", "Daily backups", "Local support"],
+  mock='''<div class="win"><div class="win-b"><i></i><i></i><i></i><span>hosting · control panel</span></div><div class="win-c">
+<div class="kpis"><div class="kpi"><small>Uptime</small><b>99.9%</b></div><div class="kpi"><small>Sites</small><b>3</b></div><div class="kpi"><small>Mailboxes</small><b>12</b></div></div>
+<div class="rows" style="margin-top:12px">
+<div class="row"><span class="m">yourbrand.co.ke</span>WordPress · SSL<span class="r b-ok">ONLINE</span></div>
+<div class="row"><span class="m">shop.yourbrand.co.ke</span>Store · SSL<span class="r b-ok">ONLINE</span></div>
+<div class="row"><span class="m">info@yourbrand.co.ke</span>Business email<span class="r b-blue">ACTIVE</span></div>
+<div class="row"><span class="m">backup</span>Daily · 02:00 EAT<span class="r b-ok">COMPLETE</span></div></div></div></div>''',
+  feat_h="Everything your website needs to stay up.",
+  features=[
+    ("Free SSL certificates", "Every site gets HTTPS with a padlock, installed and renewed for you automatically."),
+    ("Business email", "Professional mailboxes on your own domain, like info@yourbrand.co.ke, on phone and desktop."),
+    ("Daily backups", "Your files, databases and email are backed up every day, and we restore them when you need it."),
+    ("One-click apps", "Install WordPress and other popular apps in a click, or upload your own site."),
+    ("Control panel", "Manage files, databases, email, DNS and subdomains from one simple dashboard."),
+    ("Free migration", "Moving from another host? We move your site, email and database across for you."),
+  ],
+  uses=[
+    ("Company websites", "Corporate sites, landing pages and portfolios that load fast."),
+    ("Online stores", "Storefronts with mobile money and card checkout, on reliable hosting."),
+    ("Schools & institutions", "Websites, portals and email for staff and students."),
+    ("Agencies & developers", "Host client sites under one account and resell hosting."),
+    ("NGOs & churches", "Websites and email at a cost that suits small teams."),
+    ("ISPs & carriers", "Host your portal, billing pages and company email in one place."),
+  ],
+  steps=[("Choose a plan", "Tell us about your site, traffic and the number of mailboxes you need."),
+         ("Connect your domain", "Use a domain you already own, or register a new one with us."),
+         ("We set it up", "Hosting, SSL and email configured, and your site migrated if needed."),
+         ("Go live", "Your site goes live, with backups running and our team on hand.")],
+  pricing_intro="Hosting is billed monthly or yearly depending on the plan, with a discount for paying yearly. Larger sites can move up to a VPS or cloud server at any time.",
+  plans=[
+    ("Starter", "For a single website and email", "Per year", ["1 website &amp; free SSL", "Business email accounts", "Daily backups"]),
+    ("Business", "For growing companies and stores", "Per year", ["Multiple websites", "More storage &amp; mailboxes", "Priority support"]),
+    ("VPS &amp; cloud", "For high-traffic sites and apps", "Per month", ["Dedicated resources", "Full root access", "Managed setup on request"]),
+  ],
+  faq=[
+    ("Do I need my own domain to host with you?", "You need a domain for your website. If you don't have one, we register it for you, or you can keep a domain you already own and point it to us."),
+    ("Is SSL included?", "Yes. Every site on Endwave hosting gets a free SSL certificate, installed and renewed automatically."),
+    ("Can you move my website from my current host?", "Yes. We migrate your website, databases and email from your current host for free, with as little downtime as possible."),
+    ("Can I host WordPress?", "Yes. WordPress installs in one click, and most PHP and database-backed sites run without changes."),
+    ("How do I pay?", "By M-Pesa, Airtel Money, card or bank transfer. We send renewal reminders by SMS and email before your plan expires."),
+  ],
+  related=["domains", "ecommerce", "sms"],
+),
+# ------------------------------------------------------------------ DOMAINS
+"domains": dict(
+  file="domains.html", name="Domain registration", icon="globe", color="#F86000", svc="domains",
+  title="Domain Registration — .co.ke, .com, .africa — Endwave",
+  desc="Register .co.ke, .ke, .com, .africa, .co.ug and .co.tz domains with Endwave. Search for a name, we confirm availability, register it in your name and manage DNS and renewals.",
+  short="Register .co.ke, .com, .africa, .co.ug and .co.tz domains in your name, with DNS and renewals handled.",
+  eyebrow="Domain registration",
+  h1='Claim your name <span class="grad-t">online.</span>',
+  lead="Search for the domain you want, from .co.ke and .com to .africa, .co.ug and .co.tz. We register it in your name, set up DNS and email, and remind you before it's due for renewal.",
+  cta2=("Search domains", "#search"),
+  chips=[".co.ke &amp; .ke", ".com &amp; .africa", ".co.ug &amp; .co.tz", "Transfers &amp; DNS"],
+  mock='''<div class="win"><div class="win-b"><i></i><i></i><i></i><span>domains · search</span></div><div class="win-c">
+<div class="code"><span class="k">search</span> yourbrand
+<span class="c">→ checking 6 extensions</span></div>
+<div class="rows" style="margin-top:12px">
+<div class="row"><span class="m">yourbrand.co.ke</span>Kenya<span class="r b-ok">AVAILABLE</span></div>
+<div class="row"><span class="m">yourbrand.com</span>Global<span class="r b-due">TAKEN</span></div>
+<div class="row"><span class="m">yourbrand.africa</span>Africa<span class="r b-ok">AVAILABLE</span></div>
+<div class="row"><span class="m">yourbrand.co.ug</span>Uganda<span class="r b-ok">AVAILABLE</span></div></div></div></div>''',
+  extra=f'''<section class="sec" id="search">
+  <div class="wrap">
+    <div class="dsearch reveal">
+      <div class="head c"><span class="eyebrow">Domain search</span><h2>Find your domain.</h2><p class="lead">Type the name you want and pick the extensions. We check availability with the registry and reply with the price within one business day.</p></div>
+      <form class="ds-form" id="dsForm" novalidate>
+        <div class="ds-bar"><span class="ds-www">www.</span><input id="dsName" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourbusiness" aria-label="Domain name"><button class="btn btn-p" type="submit">Search {ARROW}</button></div>
+        <div class="ds-tlds" id="dsTlds" aria-label="Extensions">
+          <label><input type="checkbox" value=".co.ke" checked>.co.ke</label>
+          <label><input type="checkbox" value=".ke">.ke</label>
+          <label><input type="checkbox" value=".com" checked>.com</label>
+          <label><input type="checkbox" value=".africa" checked>.africa</label>
+          <label><input type="checkbox" value=".co.ug">.co.ug</label>
+          <label><input type="checkbox" value=".ug">.ug</label>
+          <label><input type="checkbox" value=".co.tz">.co.tz</label>
+          <label><input type="checkbox" value=".org">.org</label>
+          <label><input type="checkbox" value=".net">.net</label>
+          <label><input type="checkbox" value=".or.ke">.or.ke</label>
+        </div>
+        <p class="ds-err" id="dsErr" role="alert"></p>
+      </form>
+      <div class="ds-res" id="dsRes" aria-live="polite"></div>
+      <p class="fine ds-note">Some extensions have local requirements: .co.ke and .or.ke are for organisations in Kenya, .co.ug for Uganda and .co.tz for Tanzania. We'll tell you what's needed.</p>
+    </div>
+  </div>
+</section>''',
+  feat_h="Everything that comes with your domain.",
+  features=[
+    ("East African & global extensions", ".co.ke, .ke, .or.ke, .co.ug, .ug, .co.tz, .africa, .com, .org, .net and more."),
+    ("Registered in your name", "You are the legal owner of your domain. We handle the paperwork with each registry."),
+    ("DNS management", "We point your domain to your website, email and subdomains, or you manage records yourself."),
+    ("Domain transfers", "Move domains you already own to Endwave and keep everything in one account."),
+    ("Email on your domain", "Add business mailboxes, like info@yourbrand.co.ke, with Endwave hosting."),
+    ("Renewal reminders", "SMS and email reminders before renewal, so you never lose your name by accident."),
+  ],
+  uses=[
+    ("New businesses", "Secure your brand name before someone else does."),
+    ("Brands in several markets", "Matching .co.ke, .co.ug and .co.tz domains for each country."),
+    ("Online stores", "A short, memorable address customers can type and trust."),
+    ("Schools & NGOs", ".ac.ke, .sc.ke and .or.ke domains for institutions and organisations."),
+    ("Agencies & resellers", "Register and manage client domains from one account."),
+    ("Campaigns & events", "A dedicated domain for a launch, product or event."),
+  ],
+  steps=[("Search your name", "Use the search above or tell us the domain you want."),
+         ("We confirm & quote", "We check availability with the registry and send the price."),
+         ("Register in your name", "Pay by M-Pesa, Airtel Money or card and we register it for you."),
+         ("Connect & renew", "We set up DNS, hosting and email, and remind you before renewal.")],
+  pricing_intro="Domains are billed per year, and the price depends on the extension. You can register for one year or several years at once.",
+  plans=[
+    ("Local domains", ".co.ke, .ke, .co.ug, .co.tz", "Per year", ["Registered in your name", "Registry paperwork handled", "DNS management included"]),
+    ("Global domains", ".com, .africa, .org, .net", "Per year", ["Registered in your name", "WHOIS privacy where offered", "DNS management included"]),
+    ("Domain + hosting", "Everything to get online", "Bundle", ["Domain of your choice", "Hosting &amp; free SSL", "Business email"]),
+  ],
+  faq=[
+    ("How do I know if a domain is available?", "Search above, or send us the name. We check with the registry and confirm availability and price within one business day."),
+    ("What do I need to register a .co.ke domain?", "A .co.ke domain is for businesses with a presence in Kenya. We'll tell you which details are needed when you request it. The same applies to .co.ug in Uganda and .co.tz in Tanzania."),
+    ("Who owns the domain?", "You do. The domain is registered in your name or your company's name, and you can transfer it at any time."),
+    ("Can I transfer my existing domain to Endwave?", "Yes. Send us the domain and its transfer (EPP) code from your current registrar and we'll move it across, keeping your website and email running."),
+    ("Can I use the domain with hosting from another company?", "Yes. We can point your domain to any host, or you can manage its DNS records yourself."),
+  ],
+  related=["hosting", "ecommerce", "sms"],
 ),
 }
 
-ORDER = ["sms", "voice", "callcentre", "ecommerce"]
+ORDER = ["sms", "voice", "callcentre", "ecommerce", "hosting", "domains"]
 
 
 def faq_html(items):
@@ -248,8 +381,9 @@ def render(key):
         + f'</ul><a class="btn btn-o btn-sm" href="contact.html?svc={p["svc"]}">Get pricing {ARROW}</a></div>'
         for n, sub, unit, inc in p["plans"])
     rel = "".join(
-        f'<a class="relc reveal" href="{PRODUCTS[r]["file"]}" style="--c:{PRODUCTS[r]["color"]}"><span class="ic">{I(PRODUCTS[r]["icon"])}</span><b>{PRODUCTS[r]["name"].replace("&", "&amp;")}</b><p>{PRODUCTS[r]["desc"].split(":")[0].split(".")[0]}.</p><span class="link">Explore {ARROW}</span></a>'
+        f'<a class="relc reveal" href="{PRODUCTS[r]["file"]}" style="--c:{PRODUCTS[r]["color"]}"><span class="ic">{I(PRODUCTS[r]["icon"])}</span><b>{PRODUCTS[r]["name"].replace("&", "&amp;")}</b><p>{PRODUCTS[r].get("short") or PRODUCTS[r]["desc"].split(":")[0].split(".")[0] + "."}</p><span class="link">Explore {ARROW}</span></a>'
         for r in p["related"])
+    extra = p.get("extra", "")
     platform = ""
     if p.get("platform"):
         platform = f'<a class="link" style="margin-top:22px" href="{p["platform"]}" target="_blank" rel="noopener">Agents &amp; supervisors: log in to the call centre {I("ext")}</a>'
@@ -267,7 +401,7 @@ def render(key):
     <div class="prod-mock reveal" style="--c:{c}">{p["mock"]}</div>
   </div>
 </section>
-
+{extra}
 <section class="sec soft">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow"><span class="n">01</span> Features</span><h2>{p["feat_h"]}</h2></div>

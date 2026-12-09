@@ -1,6 +1,6 @@
 # Endwave — Six services. One network for Africa.
 
-Website for **Endwave NextGen Worldwide**: wholesale internet capacity, VoIP & voice, call centres, bulk SMS, billing and integrated e-commerce across Kenya, Uganda and Tanzania.
+Website for **Endwave NextGen Worldwide**: wholesale internet capacity, VoIP & voice, call centres, bulk SMS, billing, integrated e-commerce, web hosting and domain registration across Kenya, Uganda and Tanzania.
 
 Live preview: https://ateidanmike.github.io/endwave-website/
 
@@ -12,7 +12,7 @@ Live preview: https://ateidanmike.github.io/endwave-website/
 | `capacity.html` | Wholesale capacity: delivery, coverage, data centres, pricing calculator |
 | `about.html` | About Endwave |
 | `contact.html` | Service request, billing demo request, FAQ |
-| `sms.html`, `voice.html`, `callcentre.html`, `ecommerce.html` | Product pages (content in `_src/products.py`) |
+| `sms.html`, `voice.html`, `callcentre.html`, `ecommerce.html`, `hosting.html`, `domains.html` | Product pages (content in `_src/products.py`). `domains.html` has a domain search that sends requests to the contact form or WhatsApp |
 | `privacy.html`, `terms.html` | Privacy policy and terms of use |
 
 Shared files: `styles.css`, `script.js`, `assets/`.

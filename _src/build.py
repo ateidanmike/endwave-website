@@ -73,6 +73,11 @@ def nav(active):
           <a class="di" href="callcentre.html"><span class="ic" style="--c:#2557B8;background:#2557B8">{I('head')}</span><span><b>Call Centre</b><small>IVR, queues, recording &amp; dashboards</small></span></a>
           <a class="di" href="ecommerce.html"><span class="ic" style="--c:#F86000;background:#F86000">{I('cart')}</span><span><b>Integrated e-commerce</b><small>Storefronts with mobile money &amp; cards</small></span></a>
         </div>
+        <h6>Web hosting &amp; domains <span class="tag-new">NEW</span></h6>
+        <div class="grid">
+          <a class="di" href="hosting.html"><span class="ic" style="--c:#1D4F9C;background:#1D4F9C">{I('server')}</span><span><b>Web hosting</b><small>Websites, business email &amp; free SSL</small></span></a>
+          <a class="di" href="domains.html"><span class="ic" style="--c:#F86000;background:#F86000">{I('globe')}</span><span><b>Domain registration</b><small>.co.ke, .com, .africa, .co.ug &amp; .co.tz</small></span></a>
+        </div>
       </div></li>
     <li class="dd"><button type="button" aria-expanded="false">Services {I('chev','chev')}</button>
       <div class="drop list">
@@ -93,7 +98,7 @@ def nav(active):
 FOOTER = f"""<footer><div class="wrap">
   <div class="f-top">
     <div class="f-brand"><img src="assets/endwave-logo-light.png?v=2" alt="Endwave NextGen Worldwide" width="270" height="56">
-      <p>Capacity, voice, call centres, bulk SMS, billing and e-commerce for operators and businesses across Kenya, Uganda and Tanzania.</p>
+      <p>Capacity, voice, call centres, bulk SMS, billing, e-commerce, web hosting and domains for operators and businesses across Kenya, Uganda and Tanzania.</p>
       <q>Six services. One network for Africa.</q></div>
     <div><h6>Platforms</h6><ul>
       <li><a class="ext" href="{BILLING}" target="_blank" rel="noopener">Endwave Billing</a></li>
@@ -106,7 +111,9 @@ FOOTER = f"""<footer><div class="wrap">
       <li><a href="callcentre.html">Call centres</a></li>
       <li><a href="sms.html">Bulk SMS</a></li>
       <li><a href="index.html#billing">Billing system</a></li>
-      <li><a href="ecommerce.html">E-commerce</a></li></ul></div>
+      <li><a href="ecommerce.html">E-commerce</a></li>
+      <li><a href="hosting.html">Web hosting</a></li>
+      <li><a href="domains.html">Domain registration</a></li></ul></div>
     <div><h6>Network</h6><ul>
       <li><a href="capacity.html#coverage">Coverage</a></li>
       <li><a href="capacity.html#datacentres">Data centres</a></li>
@@ -140,7 +147,7 @@ ORG = {
   "@graph": [
     {"@type": "Organization", "@id": SITE + "/#org", "name": "Endwave NextGen Worldwide", "alternateName": "Endwave",
      "url": SITE + "/", "logo": SITE + "/assets/endwave-logo-stacked.png", "image": SITE + "/assets/og-image.png",
-     "description": "Wholesale internet capacity, VoIP and voice, call centres, bulk SMS, billing systems and e-commerce across Kenya, Uganda and Tanzania.",
+     "description": "Wholesale internet capacity, VoIP and voice, call centres, bulk SMS, billing systems, e-commerce, web hosting and domain registration across Kenya, Uganda and Tanzania.",
      "email": "kenya@endwaveafrica.com", "telephone": "+254792000088",
      "address": [{"@type": "PostalAddress", "streetAddress": "Masuntan Boma, Third Floor, T1", "addressLocality": "Ngong", "addressCountry": "KE"},
                  {"@type": "PostalAddress", "streetAddress": "Opposite Namungona National Housing", "addressLocality": "Kampala", "addressCountry": "UG"}],
@@ -150,7 +157,7 @@ ORG = {
        {"@type": "ContactPoint", "contactType": "customer support", "email": "uganda@endwaveafrica.com", "telephone": ["+256700617624", "+256768850050"], "areaServed": "UG", "availableLanguage": "English"},
        {"@type": "ContactPoint", "contactType": "sales", "email": "tz@endwaveafrica.com", "areaServed": "TZ", "availableLanguage": ["English", "Swahili"]}],
      "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
-       ("Wholesale internet capacity", "VoIP, MMS & voice", "Call centres", "Bulk SMS", "ISP billing system", "Integrated e-commerce")]},
+       ("Wholesale internet capacity", "VoIP, MMS & voice", "Call centres", "Bulk SMS", "ISP billing system", "Integrated e-commerce", "Web hosting", "Domain registration")]},
     {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Endwave", "publisher": {"@id": SITE + "/#org"}}]}
 
 def head_extra(fn, active):
